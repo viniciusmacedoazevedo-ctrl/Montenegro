@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import fonteTitulo from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+import fonteTitulo from '@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2?url';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import { site, redes, mapas } from '../data/site';
@@ -47,7 +47,7 @@ const json = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
     <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#04101f" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={site.nome} />
@@ -64,7 +64,7 @@ const json = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
     {dados && <script type="application/ld+json" is:inline set:html={json(dados)} />}
   </head>
   <body>
-    <a href="#conteudo" class="fixed left-4 top-0 z-[100] -translate-y-full bg-institucional px-5 py-3 font-semibold text-white focus:translate-y-4">Ir para o conteúdo</a>
+    <a href="#conteudo" class="fixed left-4 top-0 z-[100] -translate-y-full rounded-xl bg-ciano px-5 py-3 font-semibold text-abismo focus:translate-y-4">Ir para o conteúdo</a>
     <Cabecalho />
     <main id="conteudo" tabindex="-1" class="outline-none"><slot /></main>
     <Rodape />

@@ -1,17 +1,7 @@
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const alvos = document.querySelectorAll<HTMLElement>('[data-entra]');
-if (alvos.length) {
-  const obs = new IntersectionObserver((es) => {
-    for (const e of es) if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -12% 0px' });
-  alvos.forEach((a) => obs.observe(a));
-}
-
-// GSAP só é carregado nas páginas que têm contagem ou profundidade.
-const animados = '[data-contagem], [data-profundidade]';
-if (!calmo && document.querySelector(animados)) {
-  import('./movimento').then((m) => m.iniciar());
+// GSAP só é carregado na página que tem a fotografia de abertura.
+const foto = document.querySelector<HTMLElement>('[data-profundidade]');
+if (foto && matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 68rem)').matches) {
+  import('./movimento').then((m) => m.profundidade(foto));
 }
 
 document.addEventListener('click', async (e) => {

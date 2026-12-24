@@ -15,23 +15,23 @@ const ativo = (href: string) => atual === href || atual.startsWith(href + '/');
 const estado = (href: string) => (atual === href ? 'page' : ativo(href) ? 'true' : undefined);
 ---
 <header class="cabecalho" data-cabecalho>
-  <div class="miolo flex h-full items-center justify-between">
-    <a href="/" class="marca shrink-0" aria-label="Montenegro Contabilidade, página inicial">
+  <div class="miolo flex h-full items-center justify-between gap-6">
+    <a href="/" class="placa" aria-label="Montenegro Contabilidade, página inicial">
       <Image src={logo} alt="" width={271} height={148} loading="eager" class="h-full w-auto" />
     </a>
 
-    <nav aria-label="Principal" class="hidden lg:block">
-      <ul class="flex items-center gap-9 text-[1.0625rem] font-medium xl:gap-11">
+    <nav aria-label="Principal" class="ml-auto hidden lg:block">
+      <ul class="flex items-center gap-8 font-medium text-neve xl:gap-10">
         {itens.map((i) => i.href === '/servicos' ? (
-          <li class="relative flex items-center gap-1" data-grupo>
+          <li class="relative flex items-center" data-grupo>
             <a href={i.href} class="item" aria-current={estado(i.href)}>{i.nome}</a>
             <button type="button" class="grid size-8 cursor-pointer place-items-center" aria-expanded="false" aria-controls="painel-servicos" aria-label="Mostrar os serviços" data-abre-servicos>
-              <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" class="seta"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+              <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true" class="seta"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
             </button>
             <div id="painel-servicos" class="painel" data-painel>
               <ul>
                 {servicos.map((s) => (
-                  <li><a href={`/servicos/${s.slug}`} aria-current={estado(`/servicos/${s.slug}`)} class="block px-6 py-3.5 hover:bg-papel hover:text-institucional aria-[current=page]:text-elo">{s.nome}</a></li>
+                  <li><a href={`/servicos/${s.slug}`} aria-current={estado(`/servicos/${s.slug}`)} class="block rounded-xl px-4 py-3 hover:bg-petroleo hover:text-ciano aria-[current=page]:text-ciano">{s.nome}</a></li>
                 ))}
               </ul>
             </div>
@@ -42,67 +42,71 @@ const estado = (href: string) => (atual === href ? 'page' : ativo(href) ? 'true'
         {site.blog && <li><a href={site.blog} class="item">Blog</a></li>}
       </ul>
     </nav>
+    <a href={site.telefone.link} class="ligar" aria-label={`Ligar para ${site.telefone.exibicao}`}>{site.telefone.exibicao}</a>
 
-    <button type="button" class="flex min-h-11 cursor-pointer items-center gap-3 font-semibold lg:hidden" aria-haspopup="dialog" data-abre-menu>
+    <button type="button" class="flex min-h-11 cursor-pointer items-center gap-3 font-semibold text-neve lg:hidden" aria-haspopup="dialog" data-abre-menu>
       Menu
-      <svg viewBox="0 0 26 16" width="26" height="16" aria-hidden="true"><path d="M5 1.5h21M0 14.5h21" stroke="currentColor" stroke-width="2.4" /></svg>
+      <svg viewBox="0 0 26 16" width="26" height="16" aria-hidden="true"><path d="M0 1.5h26M0 14.5h26" stroke="currentColor" stroke-width="2.2" /></svg>
     </button>
   </div>
 </header>
 
-<dialog class="menu sobre-marinho" aria-label="Menu" data-menu>
+<dialog class="menu" aria-label="Menu" data-menu>
   <div class="flex min-h-full flex-col">
     <div class="flex h-20 items-center justify-between px-5 md:px-9">
-      <a href="/" class="font-semibold">Página inicial</a>
+      <a href="/" class="py-2 font-semibold">Página inicial</a>
       <button type="button" class="flex min-h-11 cursor-pointer items-center gap-3 font-semibold" data-fecha-menu>
         Fechar
-        <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2.4" /></svg>
+        <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2.2" /></svg>
       </button>
     </div>
     <nav aria-label="Menu" class="grow px-5 pt-4 md:px-9">
       <ul>
         {itens.map((i) => (
           <li>
-            <a href={i.href} class="block py-2.5 text-[1.9rem] font-semibold leading-tight tracking-tight aria-[current]:text-celeste" aria-current={estado(i.href)}>{i.nome}</a>
+            <a href={i.href} class="block py-2.5 font-titulo text-[1.9rem] font-semibold leading-tight tracking-tight aria-[current]:text-ciano" aria-current={estado(i.href)}>{i.nome}</a>
             {i.href === '/servicos' && (
-              <ul class="mb-3 mt-1 grid gap-x-8 border-l-2 border-vivo pl-5 md:grid-cols-2">
-                {servicos.map((s) => <li><a href={`/servicos/${s.slug}`} class="block py-2.5 text-nevoa aria-[current=page]:text-celeste" aria-current={estado(`/servicos/${s.slug}`)}>{s.nome}</a></li>)}
+              <ul class="mb-3 mt-1 grid gap-x-8 border-l-2 border-crepusculo pl-5 md:grid-cols-2">
+                {servicos.map((s) => <li><a href={`/servicos/${s.slug}`} class="block py-2.5 text-bruma aria-[current=page]:text-ciano" aria-current={estado(`/servicos/${s.slug}`)}>{s.nome}</a></li>)}
               </ul>
             )}
           </li>
         ))}
-        {site.blog && <li><a href={site.blog} class="block py-2.5 text-[1.9rem] font-semibold">Blog</a></li>}
+        {site.blog && <li><a href={site.blog} class="block py-2.5 font-titulo text-[1.9rem] font-semibold">Blog</a></li>}
       </ul>
     </nav>
-    <div class="mt-8 bg-institucional px-5 py-7 md:px-9">
-      <a href={site.telefone.link} class="block py-1 text-2xl font-semibold">{site.telefone.exibicao}</a>
+    <div class="m-5 mt-8 rounded-2xl bg-petroleo p-6 md:mx-9">
+      <a href={site.telefone.link} class="block py-1 font-titulo text-2xl font-semibold text-ciano">{site.telefone.exibicao}</a>
       {whatsappLink && <a href={whatsappLink} class="block py-2 font-semibold">WhatsApp</a>}
-      <p class="mt-2 text-nevoa">{site.endereco.rua}, {site.endereco.sala}<br />{site.endereco.bairro}, {site.endereco.cidade}/{site.endereco.uf}</p>
+      <p class="mt-2 text-bruma">{site.endereco.rua}, {site.endereco.sala}<br />{site.endereco.bairro}, {site.endereco.cidade}/{site.endereco.uf}</p>
     </div>
   </div>
 </dialog>
 
 <style>
-  .cabecalho { position: sticky; top: 0; z-index: 50; height: var(--cabecalho); margin-bottom: calc(-1 * var(--cabecalho)); background: #fff; transition: height 0.35s var(--ease-faixa), box-shadow 0.35s; }
-  .cabecalho + :global(*) { margin-top: 0; }
-  :global(#conteudo) { padding-top: var(--cabecalho); }
-  .marca { height: 78%; }
-  .cabecalho.rolou { height: 4.75rem; box-shadow: 0 1px 0 var(--color-nevoa); }
+  .cabecalho { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--cabecalho); transition: height 0.35s var(--ease-faixa), background-color 0.35s; }
+  .cabecalho.rolou { height: 4.75rem; background: rgb(4 16 31 / 0.94); box-shadow: 0 1px 0 var(--color-linha); }
+  /* A logo fica intacta, nas cores originais, sobre uma aba branca presa ao topo. */
+  .placa { align-self: flex-start; flex: none; height: calc(100% + 0.25rem); padding: 0.8rem 1.15rem 0.7rem; background: #fff; border-radius: 0 0 1rem 1rem; }
+  .cabecalho.rolou .placa { padding-block: 0.55rem; height: 100%; }
 
-  /* O marcador do item ativo é um corte da faixa de 60° da logo. */
-  .item { position: relative; display: block; padding-block: 0.6rem; }
-  .item::after { content: ''; position: absolute; left: 0; bottom: 0; height: 5px; width: 26px; background: var(--color-vivo); transform: skewX(-30deg) scaleX(0); transform-origin: 0 50%; transition: transform 0.35s var(--ease-faixa); }
-  .item:hover::after, .item[aria-current]::after { transform: skewX(-30deg) scaleX(1); }
+  .item { position: relative; display: block; padding-block: 0.6rem; transition: color 0.2s; }
+  .item:hover, .item[aria-current] { color: var(--color-ciano); }
+  .item[aria-current]::after { content: ''; position: absolute; inset: auto 0 0.2rem; height: 2px; background: currentColor; border-radius: 2px; }
+  .ligar { display: none; padding: 0.7rem 1.25rem; border-radius: 0.75rem; background: var(--color-ciano); color: var(--color-abismo); font-weight: 700; font-variant-numeric: tabular-nums; transition: background-color 0.2s; }
+  .ligar:hover { background: #c4f4ff; }
+  @media (min-width: 68rem) { .ligar { display: block; } }
 
-  .painel { position: absolute; top: 100%; left: -1.5rem; width: 20rem; padding-block: 0.75rem; background: #fff; box-shadow: 0 18px 40px -12px rgb(16 25 50 / 0.28); border-top: 3px solid var(--color-institucional); opacity: 0; visibility: hidden; clip-path: inset(0 -40px 100% -40px); transition: clip-path 0.35s var(--ease-faixa), opacity 0.2s, visibility 0s 0.35s; }
-  .aberto .painel { opacity: 1; visibility: visible; clip-path: inset(0 -40px -60px -40px); transition-delay: 0s; }
+  .painel { position: absolute; top: calc(100% + 0.5rem); left: -1.25rem; width: 20rem; padding: 0.6rem; background: var(--color-marinho); border: 1px solid var(--color-linha); border-radius: 1.1rem; box-shadow: 0 30px 60px -20px #000; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.2s, transform 0.3s var(--ease-faixa), visibility 0s 0.2s; }
+  .painel::before { content: ''; position: absolute; inset: -0.7rem 0 auto; height: 0.7rem; }
+  .aberto .painel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   .seta { transition: transform 0.3s; }
   .aberto .seta { transform: rotate(180deg); }
 
-  .menu { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; overflow-y: auto; color: #fff; background: var(--color-marinho); }
-  .menu[open] { animation: abre 0.45s var(--ease-faixa); }
+  .menu { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; overflow-y: auto; color: var(--color-neve); background: linear-gradient(170deg, var(--color-marinho), var(--color-abismo) 60%); }
+  .menu[open] { animation: abre 0.3s ease-out; }
   .menu::backdrop { background: transparent; }
-  @keyframes abre { from { clip-path: polygon(100% 0, 160% 0, 100% 100%, 100% 100%); } to { clip-path: polygon(-60% 0, 160% 0, 100% 100%, -100% 100%); } }
+  @keyframes abre { from { opacity: 0; } }
 </style>
 
 <script>

@@ -13,17 +13,17 @@ const relatorios = [
 ];
 ---
 <Servico slug="contabilidade-completa" chamada={{ titulo: 'Leve a contabilidade da sua empresa para a Montenegro', texto: 'Conte se a empresa está sendo aberta agora ou se já tem contabilidade. A conversa parte daí.' }}>
-  <section class="bg-papel">
+  <section>
     <div class="miolo bloco">
       <h2 class="t2 max-w-[16ch]">O que faz parte do serviço</h2>
       <dl class="linhas mt-10">
         {frentes.map(([n, t]) => (
-          <div class="grid gap-x-16 gap-y-2 py-6 md:py-8 lg:grid-cols-[1fr_2fr]"><dt class="t3 font-semibold">{n}</dt><dd class="leitura">{t}</dd></div>
+          <div class="grid gap-x-16 gap-y-2 py-6 md:py-8 lg:grid-cols-[1fr_2fr]"><dt class="t3 font-titulo font-semibold text-neve">{n}</dt><dd class="leitura">{t}</dd></div>
         ))}
       </dl>
     </div>
   </section>
-  <section class="sobre-marinho bg-marinho text-white">
+  <section class="bg-[linear-gradient(to_bottom,var(--color-marinho),#0d3450)]">
     <div class="miolo bloco">
       <div class="grid gap-x-16 gap-y-5 lg:grid-cols-[1fr_1.15fr]">
         <h2 class="t2 max-w-[16ch]">Três relatórios e a pergunta que cada um responde</h2>
@@ -31,10 +31,10 @@ const relatorios = [
       </div>
       <div class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8 lg:mt-16 lg:gap-14">
         {relatorios.map(([n, t, p]) => (
-          <div class="flex flex-col border-t-2 border-vivo pt-6">
-            <h3 class="text-lg font-semibold tracking-normal text-celeste">{n}</h3>
-            <p class="order-first mb-4 text-[1.6rem] font-semibold leading-tight tracking-tight lg:text-[2rem]">{p}</p>
-            <p class="mt-2 text-nevoa">{t}</p>
+          <div class="flex flex-col border-t-2 border-crepusculo pt-6">
+            <h3 class="text-lg font-semibold tracking-normal text-ciano">{n}</h3>
+            <p class="order-first mb-4 font-titulo text-[1.6rem] font-semibold text-neve leading-tight tracking-tight lg:text-[2rem]">{p}</p>
+            <p class="mt-2">{t}</p>
           </div>
         ))}
       </div>

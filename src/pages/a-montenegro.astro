@@ -1,8 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ChamadaContato from '../components/ChamadaContato.astro';
-import fachada from '../assets/itc-fachada-vertical.jpg';
+import Topo from '../components/Topo.astro';
 // Marcos públicos da legislação brasileira. Não são eventos da empresa.
 const marcos = [
   ['1994', 'Plano Real', 'A nova moeda encerra o período de inflação alta. Comparar números de meses diferentes volta a fazer sentido.'],
@@ -18,66 +17,61 @@ const modo = [
 ];
 ---
 <Base titulo="A Montenegro | Escritório de contabilidade em Natal desde 1990" descricao="Conheça a Montenegro Contabilidade: em atividade desde 1990 em Natal/RN, com mais de 500 clientes ativos e atuação em 15 estados e 10 países.">
-  <section class="miolo grid gap-x-16 pt-12 md:pt-20 lg:grid-cols-[1.35fr_1fr]">
-    <div class="pb-14 lg:pb-28">
-      <h1 class="t1 max-w-[13ch]">Mais de três décadas cuidando de empresas</h1>
-      <div class="leitura mt-8 lg:mt-12">
-        <p>A Montenegro está no mercado contábil desde 1990. O escritório fica em Natal, no bairro de Lagoa Nova.</p>
-        <p>Em mais de trinta anos, a empresa construiu uma carteira com mais de 500 clientes ativos, de segmentos variados, e estendeu sua atuação a 15 estados brasileiros e 10 países.</p>
-        <p>Hoje, a atuação vai além da escrituração e das obrigações legais: inclui a consultoria em gestão, a terceirização financeira e a área de educação. São formas diferentes de atender ao mesmo pedido: ter com quem contar quando o assunto é a saúde do negócio.</p>
-      </div>
+  <Topo titulo="Mais de três décadas cuidando de empresas">
+    <p>A Montenegro está no mercado contábil desde 1990. O escritório fica em Natal, no bairro de Lagoa Nova.</p>
+  </Topo>
+
+  <section class="miolo bloco grid gap-x-20 gap-y-10 lg:grid-cols-[1fr_1.3fr]">
+    <h2 class="t2 max-w-[13ch]">Da escrituração à gestão</h2>
+    <div class="leitura">
+      <p>Em mais de trinta anos, a empresa construiu uma carteira com mais de <strong>500 clientes ativos</strong>, de segmentos variados, e estendeu sua atuação a <strong>15 estados brasileiros</strong> e <strong>10 países</strong>.</p>
+      <p>Hoje, a atuação vai além da escrituração e das obrigações legais: inclui a consultoria em gestão, a terceirização financeira e a área de educação. São formas diferentes de atender ao mesmo pedido: ter com quem contar quando o assunto é a saúde do negócio.</p>
     </div>
-    <figure class="retrato">
-      <Image src={fachada} alt="Torre de vidro do International Trade Center refletindo o céu de Natal" widths={[480, 765]} sizes="(min-width: 68rem) 46vw, 100vw" loading="eager" class="size-full object-cover" />
-    </figure>
   </section>
 
-  <section class="bg-papel">
+  <section class="tempo">
     <div class="miolo bloco">
-      <div class="grid gap-x-16 gap-y-6 lg:grid-cols-[1fr_1.15fr]">
+      <div class="grid items-end gap-x-16 gap-y-5 lg:grid-cols-[1fr_1.15fr]">
         <h2 class="t2 max-w-[15ch]">O que mudou na contabilidade desde 1990</h2>
-        <p class="leitura">Quem está na profissão há tanto tempo viu a própria profissão se transformar. Estes são marcos da economia e da legislação brasileira que mudaram a rotina das empresas e de quem cuida das suas contas.</p>
+        <p class="leitura">Estes são marcos da economia e da legislação brasileira que mudaram a rotina das empresas e de quem cuida das suas contas.</p>
       </div>
-      <ol class="marcos mt-12 lg:mt-20">
+      <ol class="marcos">
         {marcos.map(([ano, nome, texto]) => (
           <li>
-            <p class="text-3xl font-semibold tracking-tight text-institucional">{ano}</p>
-            <div><h3 class="t3">{nome}</h3><p class="mt-2 text-ardosia">{texto}</p></div>
+            <p class="ano">{ano}</p>
+            <div><h3 class="t3">{nome}</h3><p class="mt-2">{texto}</p></div>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section class="sobre-marinho bg-marinho text-white">
-    <div class="miolo bloco">
-      <h2 class="t2 max-w-[18ch]">O que orienta o nosso trabalho</h2>
-      <dl class="linhas mt-10 lg:mt-14">
-        {modo.map(([n, t]) => (
-          <div class="grid gap-x-16 gap-y-2 py-7 md:py-9 lg:grid-cols-[1fr_1.15fr]">
-            <dt class="text-[1.6rem] font-semibold leading-tight tracking-tight md:text-[2rem]">{n}</dt>
-            <dd class="leitura">{t}</dd>
-          </div>
-        ))}
-      </dl>
-      <a href="/equipe" class="elo mt-9 text-lg">Conheça o atendimento da equipe</a>
-    </div>
+  <section class="miolo bloco">
+    <h2 class="t2 max-w-[18ch]">O que orienta o nosso trabalho</h2>
+    <dl class="linhas mt-10 lg:mt-14">
+      {modo.map(([n, t]) => (
+        <div class="grid gap-x-16 gap-y-2 py-7 md:py-9 lg:grid-cols-[1fr_1.6fr]">
+          <dt class="font-titulo text-[1.7rem] font-semibold leading-tight tracking-tight text-ciano md:text-[2.1rem]">{n}</dt>
+          <dd class="leitura">{t}</dd>
+        </div>
+      ))}
+    </dl>
+    <a href="/equipe" class="elo mt-9 text-lg">Conheça o atendimento da equipe</a>
   </section>
 
   <ChamadaContato titulo="Apresente a sua empresa" texto="Queremos entender o que você faz, em que momento está e o que espera da sua contabilidade." />
 </Base>
 <style>
-  /* A foto recebe o corte de 60° da logo. */
-  .retrato { margin-inline: calc(-1 * clamp(1.25rem, 5vw, 4.5rem)); height: 26rem; }
-  .retrato { position: relative; }
-  .retrato :global(img) { position: absolute; inset: 0; object-position: 50% 20%; }
-  .marcos li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding-block: 1.6rem; border-top: 1px solid var(--color-nevoa); }
-  @media (min-width: 45rem) and (max-width: 67.99rem) { .retrato { height: 34rem; } }
+  strong { color: var(--color-neve); font-weight: 600; }
+  .tempo { background: linear-gradient(to bottom, var(--color-marinho), #0d3450); }
+  .marcos { margin-top: 3rem; }
+  .marcos li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding-block: 1.6rem; border-top: 1px solid var(--color-linha); }
+  .ano { font: 600 1.9rem/1.1 var(--font-titulo); letter-spacing: -0.02em; color: var(--color-ciano); }
   @media (min-width: 68rem) {
-    .retrato { height: auto; margin: -5rem calc(-1 * max(4.5rem, (100vw - 94rem) / 2 + 4.5rem)) -1.5rem; clip-path: polygon(16rem 0, 100% 0, 100% 100%, 0 100%, 0 27.71rem); }
-    .marcos { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--color-institucional); }
-    .marcos li { position: relative; display: block; border: 0; padding: 2.25rem 1.75rem 0 0; }
-    .marcos li::before { content: ''; position: absolute; top: -7px; left: 0; width: 24px; height: 12px; background: var(--color-vivo); transform: skewX(-30deg); }
+    .marcos { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 5rem; }
+    .marcos li { position: relative; display: block; border-top: 2px solid var(--color-crepusculo); padding: 2.25rem 1.75rem 0 0; }
+    .marcos li::before { content: ''; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--color-ciano); }
     .marcos li > div { margin-top: 1rem; }
+    .ano { font-size: 2.6rem; }
   }
 </style>

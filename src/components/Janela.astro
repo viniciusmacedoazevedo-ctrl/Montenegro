@@ -1,0 +1,18 @@
+---
+/** Natal vista pelas quatro faixas do símbolo. */
+import { getImage } from 'astro:assets';
+import cidade from '../assets/natal-cidade.jpg';
+interface Props { class?: string }
+const foto = await getImage({ src: cidade, width: 1200, quality: 74 });
+const faixas = [
+  ['M515 166L559 243L513 322L468 247Z', '#003383'],
+  ['M649 84H745L559 405L513 322Z', '#0084c4'],
+  ['M745 84L838 244L790 327L697 165Z', '#003383'],
+  ['M886 162L974 317L926 398L838 244Z', '#0084c4'],
+];
+---
+<svg viewBox="466 82 510 325" class={Astro.props.class} aria-hidden="true">
+  <clipPath id="janela-m">{faixas.map(([d]) => <path d={d} />)}</clipPath>
+  <image href={foto.src} x="466" y="82" width="510" height="325" preserveAspectRatio="xMidYMid slice" clip-path="url(#janela-m)" />
+  {faixas.map(([d, cor]) => <path d={d} fill={cor} fill-opacity="0.42" />)}
+</svg>

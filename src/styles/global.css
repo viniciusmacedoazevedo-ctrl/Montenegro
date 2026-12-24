@@ -1,93 +1,80 @@
 @import 'tailwindcss';
 
 @font-face {
-  font-family: 'Schibsted Grotesk';
-  src: url('@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
-  font-weight: 400 900;
+  font-family: 'Red Hat Display';
+  src: url('@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Source Serif 4';
-  src: url('@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 900;
+  font-family: 'Red Hat Text';
+  src: url('@fontsource-variable/red-hat-text/files/red-hat-text-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700;
   font-display: swap;
 }
 
 @theme {
-  --color-marinho: #101932;
-  --color-institucional: #003383;
-  --color-vivo: #0084c4;
-  --color-elo: #0069a3; /* azul vivo escurecido: textos e links pequenos sobre branco */
-  --color-celeste: #8fcbee; /* azul vivo clareado: detalhes sobre marinho */
-  --color-nevoa: #dce6ef;
-  --color-papel: #f4f7fa;
-  --color-grafite: #464545;
-  --color-ardosia: #3b4560;
-  --color-whatsapp: #137a3d;
-  --color-erro: #a3231f;
-  --font-sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  --font-serif: 'Source Serif 4', Georgia, serif;
+  --color-abismo: #04101f;     /* fundo geral */
+  --color-marinho: #08203a;    /* painéis */
+  --color-petroleo: #0f3a58;   /* painéis em destaque, campos */
+  --color-crepusculo: #3f86ab; /* linhas e luz do horizonte */
+  --color-ciano: #8fe9ff;      /* ações, dados, destaques */
+  --color-bruma: #b3cddd;      /* texto corrido */
+  --color-neve: #f2fbff;       /* títulos: o branco só entra em detalhes */
+  --color-vivo: #0084c4;       /* azul da logo */
+  --color-institucional: #003383; /* azul da logo */
+  --color-linha: rgb(143 233 255 / 0.16);
+  --color-whatsapp: #25d366;
+  --color-erro: #ffb4a8;
+  --font-sans: 'Red Hat Text', 'Helvetica Neue', Arial, sans-serif;
+  --font-titulo: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
   --breakpoint-md: 45rem;
   --breakpoint-lg: 68rem;
-  --breakpoint-xl: 75rem;
-  --breakpoint-3xl: 110rem;
+  --breakpoint-xl: 80rem;
   --ease-faixa: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
 @view-transition { navigation: auto; }
 
 @layer base {
-  :root { --cabecalho: 5rem; }
-  @media (min-width: 68rem) { :root { --cabecalho: 7.25rem; } }
-  html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  :root { --cabecalho: 5rem; --respiro: clamp(1.25rem, 5vw, 4.5rem); color-scheme: dark; }
+  @media (min-width: 68rem) { :root { --cabecalho: 6.25rem; } }
+  html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; background: var(--color-abismo); }
   @media (min-width: 118rem) { html { font-size: 118%; } }
-  body { font-family: var(--font-sans); color: var(--color-marinho); background: #fff; font-size: 1.0625rem; line-height: 1.55; }
-  h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+  body { font-family: var(--font-sans); color: var(--color-bruma); background: var(--color-abismo); font-size: 1.0625rem; line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--font-titulo); color: var(--color-neve); font-weight: 600; letter-spacing: -0.022em; line-height: 1.1; text-wrap: balance; }
   p { text-wrap: pretty; }
-  :focus-visible { outline: 3px solid var(--color-vivo); outline-offset: 4px; }
-  .sobre-marinho :focus-visible, .sobre-marinho:focus-visible { outline-color: #fff; }
-  ::selection { background: var(--color-institucional); color: #fff; }
+  :focus-visible { outline: 3px solid var(--color-ciano); outline-offset: 4px; border-radius: 4px; }
+  ::selection { background: var(--color-ciano); color: var(--color-abismo); }
 }
 
 @layer components {
-  .miolo { width: 100%; max-width: 94rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 4.5rem); }
-  .bloco { padding-block: clamp(4.5rem, 9vw, 9rem); }
-  .t1 { font-size: clamp(2.35rem, 1.35rem + 3.6vw, 4.75rem); line-height: 1.05; letter-spacing: -0.025em; }
-  .t2 { font-size: clamp(1.9rem, 1.35rem + 1.9vw, 3.25rem); }
-  .t3 { font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.6rem); line-height: 1.2; }
-  .leitura { font-family: var(--font-serif); font-size: clamp(1.125rem, 1.06rem + 0.25vw, 1.3rem); line-height: 1.65; color: var(--color-ardosia); max-width: 62ch; }
+  .miolo { width: 100%; max-width: 92rem; margin-inline: auto; padding-inline: var(--respiro); }
+  .bloco { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
+  .t1 { font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.6rem); line-height: 1.04; letter-spacing: -0.03em; }
+  .t2 { font-size: clamp(1.95rem, 1.4rem + 1.9vw, 3.2rem); }
+  .t3 { font-size: clamp(1.3rem, 1.2rem + 0.45vw, 1.65rem); line-height: 1.2; }
+  .leitura { font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem); line-height: 1.65; max-width: 62ch; }
   .leitura > * + * { margin-top: 1.1em; }
-  .sobre-marinho .leitura { color: #cfdbe8; }
+  .destaque { color: var(--color-ciano); }
 
-  /* Link de ação: o sublinhado corre no sentido da leitura. */
-  .elo { display: inline-block; font-weight: 600; color: var(--color-institucional); padding-block: 0.5rem;
-    background: linear-gradient(var(--color-institucional), var(--color-institucional)) 0 100% / 0 2px no-repeat,
-      linear-gradient(var(--color-vivo), var(--color-vivo)) 0 100% / 100% 2px no-repeat;
-    transition: background-size 0.45s var(--ease-faixa); }
-  .elo:hover { background-size: 100% 2px, 100% 2px; }
-  .sobre-marinho .elo { color: #fff; background-image: linear-gradient(#fff, #fff), linear-gradient(var(--color-vivo), var(--color-vivo)); }
+  .elo { display: inline-block; font-weight: 600; color: var(--color-ciano); padding-block: 0.5rem; text-align: left;
+    text-decoration: underline; text-decoration-color: rgb(143 233 255 / 0.35); text-decoration-thickness: 2px; text-underline-offset: 7px; transition: text-decoration-color 0.25s; }
+  .elo:hover { text-decoration-color: currentColor; }
 
-  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.75rem 1.75rem; font-weight: 600;
-    color: #fff; background: var(--color-institucional); cursor: pointer; transition: background-color 0.25s; }
-  .botao:hover { background: var(--color-marinho); }
+  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.75rem 1.6rem; border-radius: 0.75rem; font-weight: 600;
+    color: var(--color-abismo); background: var(--color-ciano); cursor: pointer; transition: background-color 0.25s, box-shadow 0.25s; }
+  .botao:hover { background: #c4f4ff; box-shadow: 0 10px 34px -10px rgb(143 233 255 / 0.55); }
   .botao[disabled] { opacity: 0.6; cursor: progress; }
-  .botao-claro { color: var(--color-marinho); background: #fff; }
-  .botao-claro:hover { background: var(--color-nevoa); }
-  .botao-contorno { color: inherit; background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
-  .botao-contorno:hover { background: rgb(143 203 238 / 0.18); }
+  .botao-contorno { color: var(--color-neve); background: rgb(4 16 31 / 0.35); box-shadow: inset 0 0 0 1.5px rgb(179 205 221 / 0.55); }
+  .botao-contorno:hover { background: rgb(143 233 255 / 0.12); box-shadow: inset 0 0 0 1.5px var(--color-ciano); }
 
-  .reservado { display: inline-block; border: 1.5px dashed currentColor; padding: 0.15rem 0.6rem; font-size: 0.9rem; opacity: 0.85; }
-
-  .linhas > * { border-top: 1px solid rgb(16 25 50 / 0.18); }
-  .linhas > *:last-child { border-bottom: 1px solid rgb(16 25 50 / 0.18); }
-  .sobre-marinho .linhas > * { border-color: rgb(255 255 255 / 0.22); }
+  .painel-escuro { background: linear-gradient(155deg, var(--color-petroleo), var(--color-marinho) 55%); border: 1px solid var(--color-linha); border-radius: 1.5rem; }
+  .linhas > * { border-top: 1px solid var(--color-linha); }
+  .linhas > *:last-child { border-bottom: 1px solid var(--color-linha); }
+  .reservado { display: inline-block; border: 1.5px dashed currentColor; padding: 0.15rem 0.6rem; font-size: 0.9rem; }
 }
 
-/* Entrada suave de conteúdo. Sem JavaScript ou com movimento reduzido, tudo fica visível. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-entra] { opacity: 0; transition: opacity 0.9s ease-out; }
-  [data-entra].visivel { opacity: 1; }
-}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
   @view-transition { navigation: none; }

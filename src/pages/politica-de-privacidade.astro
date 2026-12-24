@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 ---
 <Base titulo="Política de privacidade | Montenegro Contabilidade" descricao="Quais dados o site da Montenegro Contabilidade recebe, para que são usados e como exercer os seus direitos pela LGPD.">
-  <article class="miolo pb-24 pt-12 md:pt-20">
+  <article class="miolo pb-24 pt-[calc(var(--cabecalho)+3rem)] md:pt-[calc(var(--cabecalho)+5rem)]">
     <h1 class="t1">Política de privacidade</h1>
     <div class="politica leitura mt-10">
       <p>Esta política explica quais dados pessoais este site recebe e o que a Montenegro Contabilidade faz com eles, de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
@@ -21,6 +21,6 @@ import { site } from '../data/site';
   </article>
 </Base>
 <style>
-  .politica h2 { font-family: var(--font-sans); color: var(--color-marinho); font-size: 1.6rem; margin-top: 2em; }
-  .politica a { color: var(--color-institucional); text-decoration: underline; text-underline-offset: 4px; }
+  .politica h2 { font-size: 1.6rem; margin-top: 2em; }
+  .politica a { color: var(--color-ciano); text-decoration: underline; text-underline-offset: 4px; }
 </style>

@@ -1,32 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Faixas from '../../components/Faixas.astro';
+import Topo from '../../components/Topo.astro';
 import ChamadaContato from '../../components/ChamadaContato.astro';
 import { servicos } from '../../data/servicos';
 ---
 <Base titulo="Serviços | Montenegro Contabilidade, Natal/RN" descricao="Contabilidade completa, gestão do negócio, terceirização financeira (BPO) e educação. Conheça as quatro áreas de atuação da Montenegro.">
-  <section class="miolo grid items-end gap-x-16 gap-y-8 pb-14 pt-12 md:pb-20 md:pt-20 lg:grid-cols-[1.4fr_1fr]">
-    <h1 class="t1 max-w-[15ch]">Serviços para cada momento da empresa</h1>
-    <p class="leitura max-w-[44ch]">Algumas empresas precisam de um escritório que cuide de toda a contabilidade. Outras já têm essa base e buscam apoio para decidir ou executar. As quatro áreas funcionam sozinhas ou em conjunto.</p>
-  </section>
-  <section class="border-t border-nevoa bg-papel">
-    <ul>
-      {servicos.map((s, i) => (
-        <li class="area">
-          <div class="miolo grid gap-x-16 gap-y-6 py-12 md:grid-cols-[9rem_1fr] md:py-16 lg:grid-cols-[1fr_1.6fr] lg:py-24">
-            <Faixas ativa={i} class="w-32 md:w-full lg:max-w-xs" />
-            <div>
-              <h2 class="t2">{s.nome}</h2>
-              <p class="leitura mt-5">{s.abertura[0]}</p>
-              <a href={`/servicos/${s.slug}`} class="elo mt-6 text-lg">Ver {s.nome.toLowerCase().replace('bpo', 'BPO')}</a>
-            </div>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <Topo titulo="Serviços para cada momento da empresa">
+    <p>Algumas empresas precisam de um escritório que cuide de toda a contabilidade. Outras já têm essa base e buscam apoio para decidir ou executar. As quatro áreas funcionam sozinhas ou em conjunto.</p>
+  </Topo>
+  <ul class="miolo pb-16 md:pb-24">
+    {servicos.map((s, i) => (
+      <li class="grid gap-x-16 gap-y-6 border-b border-linha py-12 last:border-0 md:grid-cols-[10rem_1fr] md:py-16 lg:grid-cols-[1fr_2.2fr] lg:py-20">
+        <Faixas ativa={i} class="w-32 md:w-full lg:max-w-[16rem]" />
+        <div>
+          <h2 class="t2">{s.nome}</h2>
+          <p class="leitura mt-5">{s.abertura[0]}</p>
+          <a href={`/servicos/${s.slug}`} class="elo mt-5 text-lg">Ver {s.nome.toLowerCase().replace('bpo', 'BPO')}</a>
+        </div>
+      </li>
+    ))}
+  </ul>
   <ChamadaContato titulo="Não sabe por onde começar?" texto="Descreva a situação da empresa e a equipe indica qual das áreas faz sentido para o seu caso." />
 </Base>
-<style>
-  .area:nth-child(even) { background: #fff; }
-</style>

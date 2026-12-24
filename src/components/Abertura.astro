@@ -1,57 +1,70 @@
 ---
 import { Image } from 'astro:assets';
-import torre from '../assets/itc-torre.jpg';
+import natal from '../assets/natal-anoitecer.jpg';
+import { indicadores } from '../data/site';
 ---
 <section class="abertura">
-  <div class="miolo conteudo">
-    <h1 class="titulo">Da abertura da sua empresa até a gestão contábil, conte com a Montenegro.</h1>
-    <div class="apoio">
-      <p class="leitura max-w-[27ch]">Escritório de contabilidade em Natal, no mercado desde 1990.</p>
-      <a href="/contato" class="elo mt-7 text-lg">Fale com a equipe</a>
+  <div class="ceu" aria-hidden="true">
+    <div class="foto" data-profundidade>
+      <Image src={natal} alt="" loading="eager" fetchpriority="high" widths={[900, 1400, 2000, 2560]} sizes="(min-width: 68rem) 125vw, 240vw" quality={72} class="imagem" />
     </div>
   </div>
-  <div class="emblema">
-    <div class="foto">
-      <div class="absolute inset-0" data-profundidade>
-        <Image src={torre} alt="Fachada de vidro do International Trade Center, em Natal, vista da calçada" loading="eager" fetchpriority="high" widths={[480, 760, 1100]} sizes="(min-width: 75rem) 1100px, 100vw" quality={78} class="imagem" />
-      </div>
+  <div class="miolo conteudo">
+    <h1 class="titulo"><span>Da abertura da sua empresa até a gestão contábil,</span> <span class="destaque">conte com a Montenegro.</span></h1>
+    <p class="leitura mt-6 max-w-[42ch] text-[#cfe3ee] md:mt-8">Escritório de contabilidade em Natal, no mercado desde 1990. Contabilidade, gestão, BPO financeiro e educação para empresas.</p>
+    <div class="mt-8 flex flex-wrap gap-3 md:mt-10">
+      <a href="/contato" class="botao">Fale com a equipe</a>
+      <a href="/servicos" class="botao botao-contorno">Conheça os serviços</a>
     </div>
-    <svg viewBox="0 0 760 700" class="absolute inset-0 size-full" aria-hidden="true">
-      <path class="b" d="M650 0L760 190.5V613L528 211.3Z" fill="#003383" />
-      <path class="c" d="M760 613V700H710Z" fill="#0084c4" />
-    </svg>
+  </div>
+  <div class="miolo relative">
+    <h2 class="sr-only">A Montenegro em números</h2>
+    <dl class="barra">
+      {indicadores.map((i) => (
+        <div class="numero">
+          <dt>{i.rotulo}</dt>
+          <dd><span class="valor">{i.valor}</span>{i.prefixo && <span class="prefixo">{i.prefixo}</span>}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>
 <style>
-  .abertura { position: relative; overflow: hidden; background: #fff; }
-  .conteudo { position: relative; z-index: 1; padding-top: clamp(2rem, 6vw, 4rem); }
-  .titulo { font-size: clamp(2.3rem, 1.1rem + 5vw, 4rem); line-height: 1.05; letter-spacing: -0.028em; max-width: 15ch; }
-  .apoio { margin-top: 1.75rem; }
-  .emblema { position: relative; aspect-ratio: 760 / 700; width: 100%; margin-top: 1rem; }
-  .foto { position: absolute; inset: 0; overflow: hidden; clip-path: polygon(53.42% 0, 85.53% 0, 32.37% 100%, 0.26% 100%); }
-  .imagem { position: absolute; left: -15.8%; top: -8.6%; height: 115.6%; width: auto; max-width: none; }
+  .abertura { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: min(100svh, 64rem); }
+  .ceu { position: absolute; z-index: -1; inset: 0 0 4.5rem; overflow: hidden; background: var(--color-abismo); }
+  .foto { position: absolute; inset: 0; }
+  .imagem { position: absolute; height: 74%; width: auto; max-width: none; top: 0; left: 0; translate: -34% 0; }
+  .ceu::after { content: ''; position: absolute; inset: 0; background:
+    linear-gradient(to top, var(--color-abismo) 26%, rgb(4 16 31 / 0.82) 55%, rgb(4 16 31 / 0.5) 75%, rgb(4 16 31 / 0.25)); }
 
-  /* Tablet: título em toda a largura; texto de apoio ao lado das faixas. */
-  @media (min-width: 45rem) and (max-width: 74.99rem) {
-    .titulo { max-width: 18ch; }
-    .emblema { width: 66%; margin: -9.5rem 0 0 auto; }
-  }
-  /* Notebook e desktop: as faixas ocupam a altura toda, encostadas à direita. */
-  @media (min-width: 75rem) {
-    .abertura { height: clamp(33rem, calc(100svh - var(--cabecalho)), 58rem); display: flex; }
-    .conteudo { padding-block: clamp(2.5rem, 9vh, 7rem); }
-    .titulo { font-size: clamp(3.2rem, min(4.4vw, 7.6vh), 5.25rem); max-width: 12.5em; width: 10.8em; }
-    .apoio { margin-top: clamp(1.75rem, 5vh, 3.25rem); }
-    .emblema { position: absolute; right: 0; top: 0; height: 100%; width: auto; margin: 0; }
-  }
+  .conteudo { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--cabecalho) + 2.5rem) 3.5rem; }
+  .titulo { font-size: clamp(2.35rem, 1.3rem + 4.6vw, 4.5rem); line-height: 1.04; letter-spacing: -0.032em; max-width: 17.5ch; }
+  .titulo span { display: block; }
 
-  /* Uma única sequência: as faixas sobem e descem pelo próprio ângulo, desenhando o M. */
+  .barra { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; background: var(--color-marinho); border: 1px solid rgb(143 233 255 / 0.22); border-radius: 1.4rem; box-shadow: 0 40px 80px -30px #000; }
+  .numero { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.35rem; padding: 1.35rem 1.25rem; border-color: var(--color-linha); }
+  .numero:nth-child(even) { border-left-width: 1px; }
+  .numero:nth-child(n + 3) { border-top-width: 1px; }
+  .numero dd { display: flex; align-items: baseline; gap: 0 0.5rem; white-space: nowrap; font-family: var(--font-titulo); color: var(--color-ciano); }
+  .valor { font-size: clamp(2.4rem, 1.7rem + 2.2vw, 3.9rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+  .prefixo { order: -1; font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.1rem); font-weight: 500; }
+  .numero dt { font-size: 1rem; }
+
+  @media (min-width: 68rem) {
+    .imagem { height: 100%; left: 12%; translate: none; min-width: 92%; object-fit: cover; mask-image: linear-gradient(to right, transparent, #000 42%); }
+    .ceu::after { background:
+      linear-gradient(to right, var(--color-abismo) 12%, rgb(4 16 31 / 0.72) 38%, transparent 68%),
+      linear-gradient(to top, var(--color-abismo), transparent 34%); }
+    .barra { grid-template-columns: repeat(4, 1fr); }
+    .numero { padding: 1.9rem 2rem; }
+    .numero:nth-child(n + 2) { border-left-width: 1px; }
+    .numero:nth-child(n + 3) { border-top-width: 0; }
+    .conteudo { padding-block: calc(var(--cabecalho) + 2rem) 2.5rem; }
+    .titulo { font-size: clamp(3rem, min(4.4vw, 7.6vh), 5rem); }
+  }
+  /* A luz do anoitecer chega uma vez, na abertura. */
   @media (prefers-reduced-motion: no-preference) {
-    .foto { animation: sobe 1.15s 0.1s var(--ease-faixa) both; }
-    .b { animation: desce 0.8s 0.75s var(--ease-faixa) both; }
-    .c { animation: surge 0.4s 1.25s ease-out both; }
+    .imagem { animation: anoitece 1.8s ease-out both; }
+    @keyframes anoitece { from { opacity: 0; } }
   }
-  @keyframes sobe { from { clip-path: polygon(0.26% 100%, 32.37% 100%, 32.37% 100%, 0.26% 100%); } to { clip-path: polygon(53.42% 0, 85.53% 0, 32.37% 100%, 0.26% 100%); } }
-  @keyframes desce { from { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); } to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
-  @keyframes surge { from { opacity: 0; } }
 </style>

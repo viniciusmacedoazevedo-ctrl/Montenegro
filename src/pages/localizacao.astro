@@ -6,9 +6,9 @@ import ChamadaContato from '../components/ChamadaContato.astro';
 import fachada from '../assets/itc-fachada-vertical.jpg';
 ---
 <Base titulo="Localização | Montenegro Contabilidade em Lagoa Nova, Natal/RN" descricao="Rua Dr. Poty Nóbrega, 1946, ITC, sala 1304, Lagoa Nova, Natal/RN. Veja no mapa, abra a rota no Google Maps ou no Waze e copie o endereço.">
-  <Localizacao modo="explorar" />
+  <div class="pt-[calc(var(--cabecalho)+3rem)] lg:pt-[calc(var(--cabecalho)+4rem)]"><Localizacao nivel="h1" /></div>
   <section class="miolo bloco grid items-center gap-x-20 gap-y-10 md:grid-cols-[1fr_1.4fr]">
-    <Image src={fachada} alt="International Trade Center visto da calçada, com o letreiro ITC na entrada" widths={[420, 765]} sizes="(min-width: 45rem) 38vw, 90vw" class="w-full" />
+    <Image src={fachada} alt="International Trade Center visto da calçada, com o letreiro ITC na entrada" widths={[420, 765]} sizes="(min-width: 45rem) 38vw, 90vw" class="w-full rounded-3xl" />
     <div>
       <h2 class="t2 max-w-[14ch]">Como reconhecer o prédio</h2>
       <div class="leitura mt-6">

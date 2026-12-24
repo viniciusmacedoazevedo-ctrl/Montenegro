@@ -1,109 +1,85 @@
 ---
 import { Image } from 'astro:assets';
+import torre from '../assets/itc-torre.jpg';
 import entrada from '../assets/itc-entrada.jpg';
 import { site, mapas } from '../data/site';
-/** jornada: o mapa acompanha a rolagem no desktop. explorar: mapa livre desde o início. */
-interface Props { modo: 'jornada' | 'explorar' }
-const { modo } = Astro.props;
+interface Props { nivel?: 'h1' | 'h2' }
+const { nivel: Titulo = 'h2' } = Astro.props;
 const e = site.endereco;
-const etapas = ['Brasil', 'Rio Grande do Norte', 'Natal', 'Lagoa Nova', 'ITC, sala 1304'];
-const Titulo = modo === 'jornada' ? 'h2' : 'h1';
 ---
-<section class="local sobre-marinho bg-marinho text-white" data-local={modo} data-lat={site.coordenadas.lat} data-lon={site.coordenadas.lon} aria-labelledby="titulo-local">
-  <div class="palco">
-    <div class="painel">
-      <Titulo id="titulo-local" class="t2">{modo === 'jornada' ? 'Do Brasil até a nossa porta' : 'Onde fica a Montenegro'}</Titulo>
+<section class="miolo local" aria-labelledby="titulo-local">
+  <Titulo id="titulo-local" class={Titulo === 'h1' ? 't1' : 't2'}>Como chegar à Montenegro</Titulo>
+  <p class="leitura mt-4">Pela Av. Senador Salgado Filho, o prédio fica a cerca de 800 metros do Midway Mall, na esquina com a Rua Dr. Poty Nóbrega.</p>
 
-      <ol class="etapas" aria-label="Aproximação do mapa">
-        {etapas.map((n, i) => <li><button type="button" data-etapa={i} aria-current={(modo === 'explorar' ? i === 4 : i === 0) ? 'step' : undefined}>{n}</button></li>)}
-      </ol>
-
-      <div class="destino">
-        <address class="text-lg not-italic leading-snug">
-          <strong class="font-semibold">{e.rua}</strong><br />{e.predio}, {e.sala.toLowerCase()}<br />{e.bairro}, {e.cidade}/{e.uf}, CEP {e.cep}
-        </address>
-        <div class="mt-4 flex flex-wrap gap-x-7 gap-y-1">
-          <a class="elo" href={mapas.google} target="_blank" rel="noopener">Abrir no Google Maps</a>
-          <a class="elo" href={mapas.waze} target="_blank" rel="noopener">Abrir no Waze</a>
-          <button type="button" class="elo cursor-pointer" data-copiar={e.completo}><span data-rotulo aria-live="polite">Copiar endereço</span></button>
-        </div>
-      </div>
-    </div>
-
+  <div class="palco" data-local data-lat={site.coordenadas.lat} data-lon={site.coordenadas.lon}>
     <div class="area">
-      <figure class="foto">
-        <Image src={entrada} alt="Entrada do International Trade Center, com o letreiro ITC, palmeiras e a porta da recepção" widths={[420, 760, 1200]} sizes="(min-width: 68rem) 300px, 100vw" quality={76} class="size-full object-cover" />
-      </figure>
-      <div class="moldura">
-        <div class="mapa" data-mapa role="region" aria-label="Mapa com a localização da Montenegro Contabilidade"></div>
-        <p class="aviso" data-aviso role="status" hidden>O mapa não pôde ser carregado. Use os links do Google Maps ou do Waze para ver o endereço.</p>
+      <div class="mapa" data-mapa role="region" aria-label="Mapa com o trajeto do Midway Mall até a Montenegro Contabilidade"></div>
+      <p class="aviso" data-aviso role="status" hidden>O mapa não pôde ser carregado. Use os botões do Google Maps ou do Waze para ver o endereço.</p>
+      <button type="button" class="repetir" data-repetir hidden>Ver o trajeto de novo</button>
+    </div>
+    <div class="ficha">
+      <div class="fotos">
+        <Image src={torre} alt="Torre de vidro do International Trade Center, vista da calçada" widths={[420, 760, 1100]} sizes="(min-width: 68rem) 34vw, 100vw" quality={76} class="grande" />
+        <Image src={entrada} alt="Entrada do prédio, com o letreiro ITC e a porta da recepção" widths={[300, 520]} sizes="12rem" quality={76} class="pequena" />
       </div>
-      <button type="button" class="botao botao-claro livre" data-livre><span data-livre-rotulo>Ver no mapa</span></button>
+      <address class="not-italic">
+        <strong class="block font-titulo text-[1.4rem] font-semibold leading-tight text-neve">{e.predio}</strong>
+        <span class="mt-2 block text-lg leading-snug">{e.rua}, {e.sala.toLowerCase()}<br />{e.bairro}, {e.cidade}/{e.uf}, <span class="whitespace-nowrap">CEP {e.cep}</span></span>
+      </address>
+      <div class="acoes">
+        <a class="botao" href={mapas.google} target="_blank" rel="noopener">Abrir no Google Maps</a>
+        <a class="botao botao-contorno" href={mapas.waze} target="_blank" rel="noopener">Abrir no Waze</a>
+        <button type="button" class="elo cursor-pointer" data-copiar={e.completo}><span data-rotulo aria-live="polite">Copiar endereço</span></button>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .painel { padding: clamp(3.5rem, 8vw, 5rem) clamp(1.25rem, 5vw, 4.5rem) 2rem; }
-  .etapas { display: none; }
-  .destino { margin-top: 1.75rem; }
-  .area { position: relative; }
-  .foto { aspect-ratio: 4 / 3; }
-  .moldura { position: relative; display: none; height: min(70svh, 32rem); background: #dfe8f0; color: var(--color-marinho); }
+  .palco { margin-top: 2.25rem; overflow: hidden; border: 1px solid rgb(143 233 255 / 0.22); border-radius: 1.6rem; background: var(--color-marinho); }
+  .area { position: relative; height: min(68svh, 27rem); background: #0b1d30; }
   .mapa { position: absolute; inset: 0; }
   .aviso { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; }
-  .aviso[hidden] { display: none; }
-  .livre { margin: 1.25rem clamp(1.25rem, 5vw, 4.5rem) 3.5rem; }
+  .aviso[hidden], .repetir[hidden] { display: none; }
+  .repetir { position: absolute; left: 1rem; top: 1rem; min-height: 2.75rem; padding: 0.4rem 1.1rem; border-radius: 0.7rem; cursor: pointer; font-weight: 600; font-size: 1rem; color: var(--color-neve); background: rgb(4 16 31 / 0.85); border: 1px solid rgb(143 233 255 / 0.4); transition: border-color 0.2s; }
+  .repetir:hover { border-color: var(--color-ciano); }
 
-  /* Celular e tablet depois do toque em "Ver no mapa". */
-  .aberto .moldura { display: block; }
-  .aberto .livre { display: none; }
-  .aberto .etapas { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1.25rem; }
+  .ficha { display: flex; flex-direction: column; gap: 1.5rem; padding: 0 1.25rem 1.75rem; }
+  .fotos { position: relative; margin-inline: -1.25rem; }
+  .grande { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 30%; }
+  .pequena { position: absolute; right: 1rem; bottom: 1rem; width: 38%; max-width: 11rem; aspect-ratio: 4 / 3; object-fit: cover; border: 3px solid #fff; border-radius: 0.8rem; box-shadow: 0 16px 30px -10px #000; }
+  .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
 
-  .etapas button { cursor: pointer; padding-block: 0.55rem; color: #9fb0c6; text-align: left; transition: color 0.3s; }
-  .etapas button:hover { color: #fff; }
-  .etapas button[aria-current] { color: #fff; font-weight: 600; box-shadow: inset 0 -3px var(--color-vivo); }
-
-  @media (min-width: 45rem) and (max-width: 67.99rem) {
-    .foto { aspect-ratio: 16 / 8; }
-  }
-
+  @media (min-width: 45rem) and (max-width: 67.99rem) { .grande { aspect-ratio: 16 / 9; } .ficha { padding: 0 2rem 2rem; } .fotos { margin-inline: -2rem; } }
   @media (min-width: 68rem) {
-    .palco { display: grid; grid-template-columns: minmax(26rem, 0.72fr) 1.28fr; height: max(38rem, 100svh); }
-    .painel { display: flex; flex-direction: column; padding-block: calc(4.75rem + 4vh) 5vh; padding-right: 0; padding-left: max(4.5rem, calc((100vw - 94rem) / 2 + 4.5rem)); }
-    .destino { margin-top: auto; position: relative; z-index: 2; }
-    .etapas, .aberto .etapas { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0; margin-top: 3.5vh; }
-    .etapas button { font-size: clamp(1.15rem, 2.6vh, 1.5rem); line-height: 1.2; padding-block: clamp(0.35rem, 1vh, 0.7rem); }
-    .etapas button[aria-current] { box-shadow: none; }
-    .etapas button::before { content: ''; display: inline-block; width: 0; height: 0.72em; margin-right: 0; background: var(--color-vivo); transform: skewX(-30deg); transition: width 0.4s var(--ease-faixa), margin 0.4s var(--ease-faixa); }
-    .etapas button[aria-current]::before { width: 0.55em; margin-right: 0.7em; }
-
-    .moldura, .aberto .moldura { display: block; position: absolute; inset: 0; height: auto; clip-path: polygon(min(24rem, 40vh) 0, 100% 0, 100% 100%, 0 100%, 0 calc(min(24rem, 40vh) * 1.732)); clip-path: polygon(min(24rem, 40vh) 0, 100% 0, 100% 100%, 0 100%, 0 min(41.57rem, 69.28vh)); }
-    .foto { position: absolute; z-index: 2; right: 1.5rem; bottom: 3.25rem; width: clamp(14rem, 19vw, 21rem); border: 6px solid #fff; transition: opacity 0.5s, clip-path 0.7s var(--ease-faixa); }
-    .livre, .aberto .livre { display: inline-flex; position: absolute; z-index: 2; right: 4.75rem; top: calc(4.75rem + 1rem); margin: 0; min-height: 2.75rem; padding: 0.5rem 1.25rem; box-shadow: 0 6px 20px -8px rgb(16 25 50 / 0.5); }
-    [data-local='explorar'] .livre { display: none; }
-    [data-local='explorar'] .palco { height: max(36rem, calc(100svh - var(--cabecalho))); }
-    [data-local='explorar'] .painel { padding-top: 7vh; }
-  }
-
-  /* Percurso guiado pela rolagem: só com espaço, mouse e sem restrição de movimento. */
-  @media (min-width: 68rem) and (hover: hover) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    [data-local='jornada'] { height: 520vh; }
-    [data-local='jornada'] .palco { position: sticky; top: 0; }
-    [data-local='jornada'] .foto { opacity: 0; clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%); }
-    [data-local='jornada'].chegou .foto { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-    [data-local='jornada'].sem-mapa { height: auto; }
-    [data-local='jornada'].sem-mapa .foto { opacity: 1; clip-path: none; }
+    .palco { display: grid; grid-template-columns: 1.7fr 1fr; min-height: 42rem; }
+    .area { height: auto; }
+    .ficha { padding: 0 2rem 2rem; }
+    .fotos { margin-inline: -2rem; flex: 1; min-height: 20rem; }
+    .grande { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+    .acoes { gap: 0.5rem 0.75rem; }
+    .acoes .botao { flex: 1 0 auto; padding-inline: 1.15rem; }
   }
 </style>
 <style is:global>
-  .marcador { cursor: default; visibility: hidden; pointer-events: none; }
-  .marcador.visivel { visibility: visible; }
-  .marcador svg { display: block; margin-inline: auto; filter: drop-shadow(0 6px 6px rgb(16 25 50 / 0.35)); }
-  .marcador span { display: block; margin-bottom: 8px; padding: 0.5rem 0.9rem; background: var(--color-marinho); color: #fff; font: 600 0.95rem/1.25 var(--font-sans); text-align: center; white-space: nowrap; }
+  .marco { pointer-events: none; text-align: center; font: 600 0.95rem/1.25 var(--font-sans); color: #f2fbff; }
+  .marco-origem { display: flex; align-items: center; gap: 0.55rem; text-shadow: 0 1px 4px #04101f, 0 0 10px #04101f; }
+  .marco-origem::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: #0b1d30; border: 3px solid #f2fbff; }
+  .marco-origem.invertido { flex-direction: row-reverse; }
+  .marco-destino { visibility: hidden; }
+  .marco-destino.visivel { visibility: visible; }
+  .marco-destino > div { padding: 0.65rem 1rem; border-radius: 0.8rem; background: #8fe9ff; color: #04101f; box-shadow: 0 14px 30px -8px #000; }
+  .marco-destino strong { display: block; font-family: var(--font-titulo); font-size: 1.1rem; }
+  .marco-destino svg { display: block; margin: -1px auto 0; }
+  .marco-destino.visivel > * { animation: chega 0.45s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+  @keyframes chega { from { opacity: 0; transform: translateY(-10px); } }
   .maplibregl-map { font-family: var(--font-sans) !important; }
-  .maplibregl-ctrl-top-right { top: 1rem; }
-  @media (min-width: 68rem) { [data-local='jornada'] .maplibregl-ctrl-top-right { top: 5rem; } }
-  .maplibregl-ctrl-attrib a { color: var(--color-marinho) !important; }
+  .maplibregl-ctrl-group { background: rgb(4 16 31 / 0.85) !important; border: 1px solid rgb(143 233 255 / 0.4); border-radius: 0.7rem !important; overflow: hidden; }
+  .maplibregl-ctrl-group button + button { border-top-color: rgb(143 233 255 / 0.25) !important; }
+  .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1); }
+  .maplibregl-ctrl-group button { width: 42px !important; height: 42px !important; }
+  .maplibregl-ctrl.maplibregl-ctrl-attrib { background: rgb(4 16 31 / 0.8) !important; color: #b3cddd; }
+  .maplibregl-ctrl-attrib a { color: #b3cddd !important; }
+  .maplibregl-ctrl-attrib-button { filter: invert(1); }
 </style>
 <script>import '../scripts/mapa';</script>

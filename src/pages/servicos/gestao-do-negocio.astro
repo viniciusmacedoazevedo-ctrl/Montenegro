@@ -7,13 +7,13 @@ const passos = [
 ];
 ---
 <Servico slug="gestao-do-negocio" chamada={{ titulo: 'Fale sobre o momento da sua empresa', texto: 'Crescimento, reorganização ou dúvida sobre o próximo passo: descreva a situação e a equipe responde.' }}>
-  <section class="bg-nevoa">
+  <section class="bg-marinho">
     <div class="miolo bloco">
       <h2 class="t2 max-w-[18ch]">Da análise ao próximo passo</h2>
       <ol class="passos mt-12 lg:mt-20">
         {passos.map(([n, t], i) => (
           <li>
-            <span class="text-[3.5rem] font-semibold leading-none tracking-tight text-elo" aria-hidden="true">{i + 1}</span>
+            <span class="font-titulo text-[3.5rem] font-semibold leading-none tracking-tight text-ciano" aria-hidden="true">{i + 1}</span>
             <h3 class="t3 mt-4 lg:text-[1.75rem]">{n}</h3>
             <p class="leitura mt-3">{t}</p>
           </li>
@@ -36,6 +36,6 @@ const passos = [
     .passos { grid-template-columns: repeat(3, 1fr); gap: 3.5rem; align-items: start; }
     .passos li:nth-child(1) { margin-top: 9rem; }
     .passos li:nth-child(2) { margin-top: 4.5rem; }
-    .passos li { border-top: 3px solid var(--color-institucional); padding-top: 1.75rem; }
+    .passos li { border-top: 3px solid var(--color-crepusculo); padding-top: 1.75rem; }
   }
 </style>

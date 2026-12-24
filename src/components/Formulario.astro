@@ -8,8 +8,8 @@ const campos = [
 ] as const;
 ---
 <form class="formulario" method="post" action={endpoint || undefined} data-formulario data-endpoint={endpoint}>
-  <noscript><p class="mb-6 border-l-4 border-vivo pl-4">O formulário precisa de JavaScript. Se preferir, ligue para {site.telefone.exibicao}.</p></noscript>
-  <p class="mb-7 text-ardosia">Todos os campos são obrigatórios.</p>
+  <noscript><p class="mb-6 border-l-4 border-ciano pl-4">O formulário precisa de JavaScript. Se preferir, ligue para {site.telefone.exibicao}.</p></noscript>
+  <p class="mb-7 text-bruma">Todos os campos são obrigatórios.</p>
   <div class="grid gap-x-8 gap-y-6 md:grid-cols-2">
     {campos.map((c) => (
       <div class:list={['campo', c.id === 'nome' && 'md:col-span-2']}>
@@ -28,7 +28,7 @@ const campos = [
   <div class="campo mt-6">
     <div class="flex items-start gap-3.5">
       <input id="consentimento" name="consentimento" type="checkbox" required aria-describedby="erro-consentimento" class="caixa" />
-      <label for="consentimento" class="consentimento">Autorizo a Montenegro Contabilidade a usar estes dados para responder ao meu contato, conforme a <a href="/politica-de-privacidade" class="font-semibold text-institucional underline underline-offset-4">política de privacidade</a>.</label>
+      <label for="consentimento" class="consentimento">Autorizo a Montenegro Contabilidade a usar estes dados para responder ao meu contato, conforme a <a href="/politica-de-privacidade" class="font-semibold text-ciano underline underline-offset-4">política de privacidade</a>.</label>
     </div>
     <p class="erro" id="erro-consentimento"></p>
   </div>
@@ -37,17 +37,17 @@ const campos = [
 </form>
 <style>
   .formulario { position: relative; }
-  .campo label { display: block; font-weight: 600; margin-bottom: 0.45rem; }
-  .campo input:not([type='checkbox']), .campo textarea { width: 100%; min-height: 3.25rem; padding: 0.75rem 1rem; background: #fff; border: 1.5px solid #7d8aa0; font: inherit; transition: border-color 0.2s, box-shadow 0.2s; }
+  .campo label { display: block; font-weight: 600; color: var(--color-neve); margin-bottom: 0.45rem; }
+  .campo input:not([type='checkbox']), .campo textarea { width: 100%; min-height: 3.25rem; padding: 0.75rem 1rem; color: var(--color-neve); background: rgb(4 16 31 / 0.55); border: 1.5px solid #5f8ba6; border-radius: 0.7rem; font: inherit; transition: border-color 0.2s, box-shadow 0.2s; }
   .campo textarea { resize: vertical; display: block; }
-  .campo :is(input, textarea):focus-visible { outline: none; border-color: var(--color-institucional); box-shadow: 0 0 0 3px rgb(0 132 196 / 0.35); }
+  .campo :is(input, textarea):focus-visible { outline: none; border-color: var(--color-ciano); box-shadow: 0 0 0 3px rgb(143 233 255 / 0.28); }
   .campo [aria-invalid='true'] { border-color: var(--color-erro) !important; }
-  .caixa { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; accent-color: var(--color-institucional); }
-  .campo .consentimento { font-weight: 400; margin: 0; color: var(--color-ardosia); }
+  .caixa { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; accent-color: var(--color-ciano); }
+  .campo .consentimento { font-weight: 400; margin: 0; color: var(--color-bruma); }
   .erro { color: var(--color-erro); font-weight: 500; font-size: 1rem; }
   .erro:not(:empty) { margin-top: 0.4rem; }
-  .retorno { margin-top: 1.75rem; padding: 1.25rem 1.5rem; border-left: 5px solid var(--color-institucional); background: var(--color-nevoa); outline-offset: 2px; }
-  .retorno:global([data-tipo='falha']) { border-color: var(--color-erro); background: #fbeeed; }
+  .retorno { margin-top: 1.75rem; padding: 1.25rem 1.5rem; color: var(--color-neve); border: 1.5px solid var(--color-ciano); border-radius: 0.9rem; background: rgb(143 233 255 / 0.1); }
+  .retorno:global([data-tipo='falha']) { border-color: var(--color-erro); background: rgb(255 180 168 / 0.1); }
 </style>
 <script>
   import { site } from '../data/site';

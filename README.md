@@ -22,7 +22,7 @@ npm run preview  # abre a versão gerada
 | Restante do texto de cada página | `src/pages/` |
 | Cores, fontes e tamanhos | `src/styles/global.css` |
 | Logo e fotografias | `src/assets/` |
-| Percurso do mapa | `src/scripts/mapa.ts` |
+| Trajeto do mapa | `src/scripts/mapa.ts` |
 
 ## Dados pendentes
 
@@ -53,6 +53,16 @@ página `/vagas`, que hoje existem no WordPress. `/quem-somos` já redireciona p
 
 ## Mapa
 
-Mapa base: OpenFreeMap, com dados do OpenStreetMap (atribuição exibida no mapa). Os contornos em
-`public/geo/percurso.json` também vêm do OpenStreetMap (licença ODbL). O marcador usa o lote
-"ITC Natal", nº 1946, CEP 59056-180 (way 485181651).
+Mapa base: OpenFreeMap, com dados do OpenStreetMap (atribuição exibida no mapa, licença ODbL).
+O trajeto do Midway Mall até o prédio e o lote do ITC (way 485181651) estão no início de
+`src/scripts/mapa.ts`. O traçado roda uma vez, quando o mapa aparece, e pode ser repetido no botão.
+
+## Fotografias
+
+- `itc-*.jpg`: prédio da sede. Usadas somente na localização.
+- `natal-anoitecer.jpg` e `natal-cidade.jpg`: vista de Natal, de Ney Douglas/MTur Destinos, com cores
+  adaptadas. O uso é livre com crédito, que está no rodapé e deve ser mantido.
+  Origem: https://commons.wikimedia.org/wiki/File:Natal,_capital_do_Rio_Grande_do_Norte,_Brasil.jpg
+
+A logo tem letras escuras e por isso fica sobre uma placa branca. Com uma versão oficial para fundo
+escuro, a placa pode ser retirada em `Cabecalho.astro` e `Rodape.astro`.

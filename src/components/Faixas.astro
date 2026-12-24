@@ -3,16 +3,14 @@
 interface Props { ativa?: number; class?: string }
 const { ativa, class: c } = Astro.props;
 const faixas = [
-  { d: 'M515 166L559 243L513 322L468 247Z', cor: '#003383' },
-  { d: 'M649 84H745L559 405L513 322Z', cor: '#0084c4' },
-  { d: 'M745 84L838 244L790 327L697 165Z', cor: '#003383' },
-  { d: 'M886 162L974 317L926 398L838 244Z', cor: '#0084c4' },
+  { d: 'M515 166L559 243L513 322L468 247Z', cor: '#1b63b8' },
+  { d: 'M649 84H745L559 405L513 322Z', cor: '#2ba4dd' },
+  { d: 'M745 84L838 244L790 327L697 165Z', cor: '#1b63b8' },
+  { d: 'M886 162L974 317L926 398L838 244Z', cor: '#2ba4dd' },
 ];
 ---
-<svg viewBox="466 82 510 325" class:list={['faixas', c]} aria-hidden="true">
-  {faixas.map((f, i) => <path d={f.d} fill={f.cor} class:list={['faixa', { apagada: ativa !== undefined && ativa !== i }]} />)}
+<svg viewBox="466 82 510 325" class={c} aria-hidden="true">
+  {faixas.map((f, i) => ativa === undefined || ativa === i
+    ? <path d={f.d} fill={ativa === i ? '#8fe9ff' : f.cor} />
+    : <path d={f.d} fill="#8fe9ff" fill-opacity="0.07" stroke="#8fe9ff" stroke-opacity="0.35" stroke-width="1.5" vector-effect="non-scaling-stroke" />)}
 </svg>
-<style is:global>
-  .faixa { transition: fill 0.35s ease; }
-  .faixa.apagada { fill: var(--color-nevoa); }
-</style>

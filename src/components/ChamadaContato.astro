@@ -3,13 +3,17 @@ import { site, whatsappLink } from '../data/site';
 interface Props { titulo: string; texto: string }
 const { titulo, texto } = Astro.props;
 ---
-<section class="border-t border-nevoa bg-papel">
-  <div class="miolo grid items-end gap-8 py-16 md:py-20 lg:grid-cols-[1.3fr_1fr]">
-    <div><h2 class="t2 max-w-[20ch]">{titulo}</h2><p class="leitura mt-5">{texto}</p></div>
-    <div class="flex flex-wrap items-center gap-x-8 gap-y-3 lg:justify-end">
+<section class="miolo pb-20 pt-6 md:pb-28">
+  <div class="faixa grid items-center gap-8 px-6 py-12 md:p-14 lg:grid-cols-[1.4fr_1fr] lg:p-20">
+    <div><h2 class="t2 max-w-[18ch]">{titulo}</h2><p class="leitura mt-4 max-w-[46ch] text-[#d8edf7]">{texto}</p></div>
+    <div class="flex flex-wrap items-center gap-3 lg:justify-end">
       <a href="/contato" class="botao">Escrever para a equipe</a>
       {whatsappLink && <a href={whatsappLink} class="botao !bg-whatsapp">WhatsApp</a>}
-      <a href={site.telefone.link} class="elo text-lg">{site.telefone.exibicao}</a>
+      <a href={site.telefone.link} class="botao botao-contorno">{site.telefone.exibicao}</a>
     </div>
   </div>
 </section>
+<style>
+  /* Horizonte ao anoitecer, a mesma luz da abertura. */
+  .faixa { border-radius: 1.75rem; background: radial-gradient(120% 150% at 100% 100%, #2a7196, #12496b 42%, var(--color-marinho) 85%); border: 1px solid var(--color-linha); }
+</style>

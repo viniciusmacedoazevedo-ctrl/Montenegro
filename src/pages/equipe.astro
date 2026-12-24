@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
 import ChamadaContato from '../components/ChamadaContato.astro';
 const praticas = [
   ['Atendimento personalizado', 'O relacionamento se ajusta a cada negócio. Uma empresa recém-aberta tem dúvidas diferentes das de uma operação com filiais, e merece respostas diferentes.'],
@@ -8,21 +9,18 @@ const praticas = [
 ];
 ---
 <Base titulo="Equipe e atendimento | Montenegro Contabilidade" descricao="Como a equipe da Montenegro Contabilidade atende: relacionamento personalizado, profissionais treinados e conhecimento de diferentes ramos de negócio.">
-  <section class="sobre-marinho topo bg-institucional text-white">
-    <div class="miolo relative py-16 md:py-24 lg:py-32">
-      <h1 class="t1 max-w-[17ch]">Contabilidade é feita por pessoas, para pessoas</h1>
-      <p class="leitura mt-8 max-w-[46ch] !text-white">A Montenegro valoriza e investe em quem trabalha aqui. É essa equipe que oferece excelência no serviço, seja qual for o tamanho do negócio atendido.</p>
-    </div>
-  </section>
+  <Topo titulo="Contabilidade é feita por pessoas, para pessoas">
+    <p>A Montenegro valoriza e investe em quem trabalha aqui. É essa equipe que oferece excelência no serviço, seja qual for o tamanho do negócio atendido.</p>
+  </Topo>
   <section class="miolo bloco">
     <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.6fr]">
       <h2 class="t2 max-w-[12ch] lg:sticky lg:top-32 lg:self-start">Como é ser atendido pela Montenegro</h2>
       <dl class="linhas">
-        {praticas.map(([n, t]) => <div class="py-8 md:py-10"><dt class="text-[1.6rem] font-semibold leading-tight tracking-tight md:text-[2rem]">{n}</dt><dd class="leitura mt-4">{t}</dd></div>)}
+        {praticas.map(([n, t]) => <div class="py-8 md:py-10"><dt class="font-titulo text-[1.7rem] font-semibold leading-tight tracking-tight text-neve md:text-[2.1rem]">{n}</dt><dd class="leitura mt-4">{t}</dd></div>)}
       </dl>
     </div>
   </section>
-  <section class="bg-nevoa">
+  <section class="bg-marinho">
     <div class="miolo bloco grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.15fr]">
       <h2 class="t2 max-w-[14ch]">Experiência que se renova</h2>
       <div>
@@ -34,10 +32,6 @@ const praticas = [
       </div>
     </div>
   </section>
+  <div class="h-20 md:h-28"></div>
   <ChamadaContato titulo="Fale com quem vai atender você" texto="Ligue ou escreva. A equipe responde às dúvidas e orienta sobre o serviço adequado." />
 </Base>
-<style>
-  .topo { position: relative; overflow: hidden; }
-  .topo::after { content: ''; position: absolute; top: 0; bottom: 0; right: -6rem; width: 15rem; background: var(--color-vivo); transform: skewX(-30deg); transform-origin: 100% 0; display: none; }
-  @media (min-width: 68rem) { .topo::after { display: block; } }
-</style>
