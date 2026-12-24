@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import fonteTitulo from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { site, redes, mapas } from '../data/site';
+
+interface Props { titulo: string; descricao: string; indexar?: boolean; dados?: Record<string, unknown> }
+const { titulo, descricao, indexar = true, dados } = Astro.props;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const caminho = Astro.url.pathname.replace(/\.html$/, '').replace(/([^/])$/, '$1/');
+const canonica = abs(caminho);
+const sameAs = redes.flatMap((r) => (r.url ? [r.url] : []));
+const empresa = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  '@id': abs('/#empresa'),
+  name: site.nome,
+  url: abs('/'),
+  logo: abs('/icon-512.png'),
+  image: abs('/og.jpg'),
+  telephone: site.telefone.e164,
+  foundingDate: String(site.desde),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${site.endereco.rua}, ITC, ${site.endereco.sala}, ${site.endereco.bairro}`,
+    addressLocality: site.endereco.cidade,
+    addressRegion: site.endereco.uf,
+    postalCode: site.endereco.cep,
+    addressCountry: 'BR',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.coordenadas.lat, longitude: site.coordenadas.lon },
+  hasMap: mapas.google,
+  ...(site.email && { email: site.email }),
+  ...(sameAs.length && { sameAs }),
+};
+const json = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {indexar ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={abs('/og.jpg')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Montenegro Contabilidade, em Natal desde 1990" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={json(empresa)} />
+    {dados && <script type="application/ld+json" is:inline set:html={json(dados)} />}
+  </head>
+  <body>
+    <a href="#conteudo" class="fixed left-4 top-0 z-[100] -translate-y-full bg-institucional px-5 py-3 font-semibold text-white focus:translate-y-4">Ir para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo" tabindex="-1" class="outline-none"><slot /></main>
+    <Rodape />
+    <script>import '../scripts/geral';</script>
+  </body>
+</html>

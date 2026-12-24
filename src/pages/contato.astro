@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Formulario from '../components/Formulario.astro';
+import Reservado from '../components/Reservado.astro';
+import { site, mapas, whatsappLink, redes } from '../data/site';
+const e = site.endereco;
+---
+<Base titulo="Contato | Montenegro Contabilidade, (84) 4006-8900" descricao="Fale com a Montenegro Contabilidade: (84) 4006-8900 ou pelo formulário. Rua Dr. Poty Nóbrega, 1946, ITC, sala 1304, Lagoa Nova, Natal/RN.">
+  <section class="miolo grid gap-x-20 gap-y-12 pb-20 pt-12 md:pt-20 lg:grid-cols-[1fr_1.25fr] lg:pb-32">
+    <div>
+      <h1 class="t1 max-w-[9ch]">Fale com a equipe</h1>
+      <p class="leitura mt-7 max-w-[40ch]">Atendemos vários ramos de negócio. Tire uma dúvida, peça uma proposta ou conte o que a sua empresa precisa.</p>
+      <dl class="linhas mt-10 max-w-md">
+        <div class="py-5"><dt class="text-ardosia">Telefone</dt><dd><a href={site.telefone.link} class="text-[1.9rem] font-semibold tracking-tight text-institucional hover:text-elo">{site.telefone.exibicao}</a></dd></div>
+        {whatsappLink ? <div class="py-5"><dt class="text-ardosia">WhatsApp</dt><dd><a href={whatsappLink} class="botao mt-2 !bg-whatsapp">Conversar no WhatsApp</a></dd></div> : <Reservado nome="WHATSAPP: NÚMERO" />}
+        {site.email ? <div class="py-5"><dt class="text-ardosia">E-mail</dt><dd><a href={`mailto:${site.email}`} class="elo">{site.email}</a></dd></div> : <Reservado nome="E-MAIL" />}
+        <div class="py-5">
+          <dt class="text-ardosia">Endereço</dt>
+          <dd><address class="mt-1 text-lg not-italic leading-snug">{e.rua}<br />ITC, {e.sala.toLowerCase()}, {e.bairro}<br />{e.cidade}/{e.uf}, CEP {e.cep}</address>
+          <div class="mt-3 flex flex-wrap gap-x-6"><a href="/localizacao" class="elo">Ver no mapa</a><a href={mapas.waze} target="_blank" rel="noopener" class="elo">Abrir no Waze</a></div></dd>
+        </div>
+      </dl>
+      {redes.some((r) => r.url) && <ul class="mt-6 flex gap-6">{redes.map((r) => r.url && <li><a href={r.url} class="elo">{r.nome}</a></li>)}</ul>}
+    </div>
+    <div class="bg-papel p-5 md:p-10 lg:p-12">
+      <h2 class="t3 mb-3 md:text-[2rem]">Envie uma mensagem</h2>
+      <Formulario />
+    </div>
+  </section>
+</Base>

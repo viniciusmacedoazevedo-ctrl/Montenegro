@@ -1,0 +1,17 @@
+---
+import { indicadores } from '../data/site';
+---
+<dl class="linhas">
+  {indicadores.map((i) => (
+    <div class="flex items-end justify-between gap-6 py-5 md:py-7">
+      <dt class="pb-1 text-lg text-nevoa md:text-xl">{i.rotulo}</dt>
+      <dd class="flex items-baseline gap-3 text-right md:gap-5">
+        {i.prefixo && <span class="text-base text-celeste md:text-lg">{i.prefixo}</span>}
+        <span class="numero" data-contagem={i.valor} style={`min-width:${String(i.valor).length}ch`}>{i.valor}</span>
+      </dd>
+    </div>
+  ))}
+</dl>
+<style>
+  .numero { font-size: clamp(3.25rem, 2rem + 4.6vw, 7rem); font-weight: 600; line-height: 0.82; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+</style>

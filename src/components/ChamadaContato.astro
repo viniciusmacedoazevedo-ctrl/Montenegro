@@ -1,0 +1,15 @@
+---
+import { site, whatsappLink } from '../data/site';
+interface Props { titulo: string; texto: string }
+const { titulo, texto } = Astro.props;
+---
+<section class="border-t border-nevoa bg-papel">
+  <div class="miolo grid items-end gap-8 py-16 md:py-20 lg:grid-cols-[1.3fr_1fr]">
+    <div><h2 class="t2 max-w-[20ch]">{titulo}</h2><p class="leitura mt-5">{texto}</p></div>
+    <div class="flex flex-wrap items-center gap-x-8 gap-y-3 lg:justify-end">
+      <a href="/contato" class="botao">Escrever para a equipe</a>
+      {whatsappLink && <a href={whatsappLink} class="botao !bg-whatsapp">WhatsApp</a>}
+      <a href={site.telefone.link} class="elo text-lg">{site.telefone.exibicao}</a>
+    </div>
+  </div>
+</section>

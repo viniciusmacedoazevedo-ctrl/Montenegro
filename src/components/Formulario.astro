@@ -1,0 +1,103 @@
+---
+import { site } from '../data/site';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const campos = [
+  { id: 'nome', rotulo: 'Nome', tipo: 'text', auto: 'name', req: true },
+  { id: 'email', rotulo: 'E-mail', tipo: 'email', auto: 'email', req: true },
+  { id: 'telefone', rotulo: 'Telefone com DDD', tipo: 'tel', auto: 'tel-national', req: true },
+] as const;
+---
+<form class="formulario" method="post" action={endpoint || undefined} data-formulario data-endpoint={endpoint}>
+  <noscript><p class="mb-6 border-l-4 border-vivo pl-4">O formulário precisa de JavaScript. Se preferir, ligue para {site.telefone.exibicao}.</p></noscript>
+  <p class="mb-7 text-ardosia">Todos os campos são obrigatórios.</p>
+  <div class="grid gap-x-8 gap-y-6 md:grid-cols-2">
+    {campos.map((c) => (
+      <div class:list={['campo', c.id === 'nome' && 'md:col-span-2']}>
+        <label for={c.id}>{c.rotulo}</label>
+        <input id={c.id} name={c.id} type={c.tipo} autocomplete={c.auto} required maxlength="120" aria-describedby={`erro-${c.id}`} />
+        <p class="erro" id={`erro-${c.id}`}></p>
+      </div>
+    ))}
+    <div class="campo md:col-span-2">
+      <label for="mensagem">Mensagem</label>
+      <textarea id="mensagem" name="mensagem" rows="5" required maxlength="4000" aria-describedby="erro-mensagem"></textarea>
+      <p class="erro" id="erro-mensagem"></p>
+    </div>
+  </div>
+  <div class="absolute -left-[9999px]" aria-hidden="true"><label>Não preencha este campo<input name="site" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="campo mt-6">
+    <div class="flex items-start gap-3.5">
+      <input id="consentimento" name="consentimento" type="checkbox" required aria-describedby="erro-consentimento" class="caixa" />
+      <label for="consentimento" class="consentimento">Autorizo a Montenegro Contabilidade a usar estes dados para responder ao meu contato, conforme a <a href="/politica-de-privacidade" class="font-semibold text-institucional underline underline-offset-4">política de privacidade</a>.</label>
+    </div>
+    <p class="erro" id="erro-consentimento"></p>
+  </div>
+  <button class="botao mt-7 w-full md:w-auto" type="submit"><span data-rotulo-envio>Enviar mensagem</span></button>
+  <div class="retorno" data-retorno role="status" tabindex="-1" hidden></div>
+</form>
+<style>
+  .formulario { position: relative; }
+  .campo label { display: block; font-weight: 600; margin-bottom: 0.45rem; }
+  .campo input:not([type='checkbox']), .campo textarea { width: 100%; min-height: 3.25rem; padding: 0.75rem 1rem; background: #fff; border: 1.5px solid #7d8aa0; font: inherit; transition: border-color 0.2s, box-shadow 0.2s; }
+  .campo textarea { resize: vertical; display: block; }
+  .campo :is(input, textarea):focus-visible { outline: none; border-color: var(--color-institucional); box-shadow: 0 0 0 3px rgb(0 132 196 / 0.35); }
+  .campo [aria-invalid='true'] { border-color: var(--color-erro) !important; }
+  .caixa { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; accent-color: var(--color-institucional); }
+  .campo .consentimento { font-weight: 400; margin: 0; color: var(--color-ardosia); }
+  .erro { color: var(--color-erro); font-weight: 500; font-size: 1rem; }
+  .erro:not(:empty) { margin-top: 0.4rem; }
+  .retorno { margin-top: 1.75rem; padding: 1.25rem 1.5rem; border-left: 5px solid var(--color-institucional); background: var(--color-nevoa); outline-offset: 2px; }
+  .retorno:global([data-tipo='falha']) { border-color: var(--color-erro); background: #fbeeed; }
+</style>
+<script>
+  import { site } from '../data/site';
+  const f = document.querySelector<HTMLFormElement>('[data-formulario]')!;
+  f.noValidate = true;
+  const retorno = f.querySelector<HTMLElement>('[data-retorno]')!;
+  const botao = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const rotulo = f.querySelector<HTMLElement>('[data-rotulo-envio]')!;
+  type Campo = HTMLInputElement | HTMLTextAreaElement;
+  const campo = (n: string) => f.elements.namedItem(n) as Campo;
+  const regras: Record<string, (c: Campo) => string> = {
+    nome: (c) => (c.value.trim().length < 2 ? 'Informe seu nome.' : ''),
+    email: (c) => (!c.value.trim() ? 'Informe seu e-mail.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.value.trim()) ? '' : 'Confira o e-mail. O formato é nome@empresa.com.br.'),
+    telefone: (c) => { const n = c.value.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''); return !n ? 'Informe seu telefone com DDD.' : /^\d{10,11}$/.test(n) ? '' : 'Confira o telefone. Inclua o DDD, como em (84) 99999-9999.'; },
+    mensagem: (c) => (c.value.trim().length < 10 ? 'Escreva sua mensagem com pelo menos 10 caracteres.' : ''),
+    consentimento: (c) => ((c as HTMLInputElement).checked ? '' : 'Marque a autorização para que possamos responder.'),
+  };
+  const validar = (n: string) => {
+    const c = campo(n), erro = regras[n](c);
+    document.getElementById(`erro-${n}`)!.textContent = erro;
+    if (erro) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid');
+    return !erro;
+  };
+  for (const n of Object.keys(regras)) {
+    const c = campo(n);
+    c.addEventListener('blur', () => { if (c.type !== 'checkbox' && c.value) validar(n); });
+    c.addEventListener('input', () => { if (c.hasAttribute('aria-invalid')) validar(n); });
+  }
+  campo('telefone').addEventListener('blur', (e) => {
+    const c = e.target as HTMLInputElement, n = c.value.replace(/\D/g, '');
+    if (/^\d{10,11}$/.test(n)) c.value = `(${n.slice(0, 2)}) ${n.slice(2, -4)}-${n.slice(-4)}`;
+  });
+  const avisar = (texto: string, falha = false) => { retorno.hidden = false; retorno.dataset.tipo = falha ? 'falha' : 'ok'; retorno.textContent = texto; retorno.focus(); };
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    retorno.hidden = true;
+    const invalidos = Object.keys(regras).filter((n) => !validar(n));
+    if (invalidos.length) { campo(invalidos[0]).focus(); return; }
+    if (campo('site').value) return;
+    const url = f.dataset.endpoint;
+    if (!url) { avisar(`Sua mensagem não foi enviada: o envio pelo site ainda não está ativo. Ligue para ${site.telefone.exibicao}. O texto que você escreveu continua no formulário.`, true); return; }
+    botao.disabled = true; rotulo.textContent = 'Enviando…';
+    try {
+      const dados = Object.fromEntries(['nome', 'email', 'telefone', 'mensagem'].map((n) => [n, campo(n).value.trim()]));
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...dados, consentimento: true }) });
+      if (!r.ok) throw new Error(String(r.status));
+      f.reset();
+      avisar('Mensagem enviada. A equipe da Montenegro vai responder pelo e-mail ou telefone informado.');
+    } catch {
+      avisar(`A mensagem não foi enviada por uma falha de conexão. Tente de novo ou ligue para ${site.telefone.exibicao}. O texto continua no formulário.`, true);
+    } finally { botao.disabled = false; rotulo.textContent = 'Enviar mensagem'; }
+  });
+</script>

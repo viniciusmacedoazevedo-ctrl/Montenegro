@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base titulo="Política de privacidade | Montenegro Contabilidade" descricao="Quais dados o site da Montenegro Contabilidade recebe, para que são usados e como exercer os seus direitos pela LGPD.">
+  <article class="miolo pb-24 pt-12 md:pt-20">
+    <h1 class="t1">Política de privacidade</h1>
+    <div class="politica leitura mt-10">
+      <p>Esta política explica quais dados pessoais este site recebe e o que a Montenegro Contabilidade faz com eles, de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+      <h2>Dados que você envia</h2>
+      <p>O formulário de contato pede nome, e-mail, telefone e mensagem. Os dados são usados apenas para responder ao seu contato, com base na autorização que você marca antes de enviar. Não inclua na mensagem senhas, documentos ou dados bancários.</p>
+      <h2>Dados de navegação</h2>
+      <p>Este site não usa cookies de publicidade nem ferramentas de estatística. O servidor que hospeda as páginas pode registrar dados técnicos, como o endereço IP e o horário do acesso, por segurança.</p>
+      <h2>Mapa e links externos</h2>
+      <p>O mapa é carregado do serviço OpenFreeMap, com dados do OpenStreetMap. Quando ele aparece na tela, o seu navegador se conecta a esse serviço e informa a ele o seu endereço IP. Os links para Google Maps, Waze e redes sociais levam a sites com políticas próprias.</p>
+      <h2>Compartilhamento e guarda</h2>
+      <p>Os dados do formulário não são vendidos. Eles podem passar pelos serviços técnicos usados para entregar a mensagem e são mantidos pelo tempo necessário para o atendimento e para o cumprimento de obrigações legais.</p>
+      <h2>Seus direitos</h2>
+      <p>Você pode pedir a confirmação do uso dos seus dados, o acesso a eles, a correção ou a exclusão, e pode retirar a autorização dada. Para isso, ligue para <a href={site.telefone.link}>{site.telefone.exibicao}</a>{site.email && <> ou escreva para <a href={`mailto:${site.email}`}>{site.email}</a></>}. O escritório fica em: {site.endereco.completo}.</p>
+    </div>
+  </article>
+</Base>
+<style>
+  .politica h2 { font-family: var(--font-sans); color: var(--color-marinho); font-size: 1.6rem; margin-top: 2em; }
+  .politica a { color: var(--color-institucional); text-decoration: underline; text-underline-offset: 4px; }
+</style>

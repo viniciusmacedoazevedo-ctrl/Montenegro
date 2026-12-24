@@ -1,0 +1,5 @@
+---
+/** Mostra um dado pendente apenas no ambiente de desenvolvimento. */
+const { nome } = Astro.props as { nome: string };
+---
+{import.meta.env.DEV && <span class="reservado">[{nome}]</span>}

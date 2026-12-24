@@ -1,0 +1,41 @@
+---
+import Servico from '../../components/Servico.astro';
+const passos = [
+  ['Ler o cenário', 'Entender onde a empresa está: seu mercado, seus números e as condições em que opera. Sem esse retrato, qualquer plano é palpite.'],
+  ['Encontrar oportunidades', 'Da análise surgem os caminhos possíveis de crescimento, o que diferencia a empresa e o que está travando o resultado.'],
+  ['Projetar os avanços', 'As oportunidades viram próximos passos. O gestor segue com mais clareza e com tempo para o que realmente importa.'],
+];
+---
+<Servico slug="gestao-do-negocio" chamada={{ titulo: 'Fale sobre o momento da sua empresa', texto: 'Crescimento, reorganização ou dúvida sobre o próximo passo: descreva a situação e a equipe responde.' }}>
+  <section class="bg-nevoa">
+    <div class="miolo bloco">
+      <h2 class="t2 max-w-[18ch]">Da análise ao próximo passo</h2>
+      <ol class="passos mt-12 lg:mt-20">
+        {passos.map(([n, t], i) => (
+          <li>
+            <span class="text-[3.5rem] font-semibold leading-none tracking-tight text-elo" aria-hidden="true">{i + 1}</span>
+            <h3 class="t3 mt-4 lg:text-[1.75rem]">{n}</h3>
+            <p class="leitura mt-3">{t}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="miolo bloco grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_2fr]">
+    <h2 class="t2 max-w-[12ch]">Assessoria e consultoria</h2>
+    <div class="leitura">
+      <p>Os dois termos aparecem juntos e têm papéis distintos. A assessoria acompanha: está por perto enquanto as decisões são tomadas. A consultoria se debruça sobre uma questão específica, analisa e recomenda.</p>
+      <p>Nos dois casos, o ponto de partida são as informações da própria empresa. É por isso que gestão e contabilidade rendem mais quando conversam.</p>
+    </div>
+  </section>
+</Servico>
+<style>
+  .passos { display: grid; gap: 3rem; }
+  /* Os degraus sobem porque os passos são, de fato, uma sequência. */
+  @media (min-width: 68rem) {
+    .passos { grid-template-columns: repeat(3, 1fr); gap: 3.5rem; align-items: start; }
+    .passos li:nth-child(1) { margin-top: 9rem; }
+    .passos li:nth-child(2) { margin-top: 4.5rem; }
+    .passos li { border-top: 3px solid var(--color-institucional); padding-top: 1.75rem; }
+  }
+</style>

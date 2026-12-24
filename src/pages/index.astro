@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Abertura from '../components/Abertura.astro';
+import Indicadores from '../components/Indicadores.astro';
+import Faixas from '../components/Faixas.astro';
+import Localizacao from '../components/Localizacao.astro';
+import Formulario from '../components/Formulario.astro';
+import { servicos } from '../data/servicos';
+import { site } from '../data/site';
+---
+<Base titulo="Montenegro Contabilidade | Contabilidade e gestão em Natal/RN desde 1990" descricao="Escritório de contabilidade em Natal/RN desde 1990. Contabilidade completa, gestão do negócio, BPO financeiro e educação para empresas.">
+  <Abertura />
+
+  <section class="bg-papel">
+    <div class="miolo bloco grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.15fr]">
+      <h2 class="t2 max-w-[15ch]">Contabilidade que acompanha a empresa desde o primeiro dia</h2>
+      <div data-entra>
+        <div class="leitura">
+          <p>A Montenegro trabalha com contabilidade em Natal desde 1990. Hoje, o escritório cuida da escrituração e das obrigações, apoia a gestão, assume rotinas financeiras e compartilha conhecimento com quem atende.</p>
+          <p>O princípio que liga essas frentes é simples. Quando a contabilidade está em ordem e bem explicada, quem dirige a empresa ganha tempo e decide melhor.</p>
+        </div>
+        <a href="/a-montenegro" class="elo mt-7 text-lg">Conheça a Montenegro</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sobre-marinho bg-marinho text-white">
+    <div class="miolo bloco grid gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.5fr]">
+      <div>
+        <h2 class="t2">A Montenegro em números</h2>
+        <p class="leitura mt-5 max-w-[34ch]">De Natal, o escritório atende empresas de diferentes portes e segmentos, dentro e fora do Brasil.</p>
+      </div>
+      <Indicadores />
+    </div>
+  </section>
+
+  <section class="servicos bg-white">
+    <div class="miolo bloco grid gap-x-20 gap-y-10 lg:grid-cols-[1fr_1.5fr]">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <h2 class="t2 max-w-[13ch]">Quatro áreas, um só escritório</h2>
+        <Faixas class="mt-10 w-52 md:w-64 lg:mt-14 lg:w-[88%] lg:max-w-md" />
+      </div>
+      <div>
+        <ul class="linhas">
+          {servicos.map((s) => (
+            <li class="relative py-8 md:py-10">
+              <h3 class="text-[1.6rem] leading-tight md:text-[2rem]"><a href={`/servicos/${s.slug}`} class="after:absolute after:inset-0 hover:text-institucional">{s.nome}</a></h3>
+              <p class="leitura mt-3 max-w-[54ch]">{s.resumo}</p>
+            </li>
+          ))}
+        </ul>
+        <a href="/servicos" class="elo mt-8 text-lg">Ver como os serviços se organizam</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-nevoa">
+    <div class="miolo bloco">
+      <h2 class="t1 max-w-[19ch]" data-entra>Nossa equipe é parte fundamental do bom atendimento.</h2>
+      <div class="mt-10 grid gap-x-16 gap-y-8 lg:mt-16 lg:grid-cols-[1fr_1.15fr]">
+        <span class="hidden lg:block"></span>
+        <div>
+          <div class="leitura">
+            <p>Por trás de cada guia, folha e balanço há pessoas que conhecem a empresa atendida. Por isso a Montenegro investe em quem trabalha aqui: profissionais treinados entendem melhor o negócio do cliente e respondem com mais segurança.</p>
+          </div>
+          <a href="/equipe" class="elo mt-7 text-lg">Veja como atendemos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Localizacao modo="jornada" />
+
+  <section id="contato" class="bg-white">
+    <div class="miolo bloco grid gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.3fr]">
+      <div>
+        <h2 class="t2 max-w-[14ch]">Converse com a Montenegro</h2>
+        <p class="leitura mt-5 max-w-[38ch]">Conte em que momento sua empresa está. Se preferir falar agora, ligue para o escritório.</p>
+        <a href={site.telefone.link} class="mt-7 inline-block text-[2rem] font-semibold tracking-tight text-institucional hover:text-elo md:text-[2.5rem]">{site.telefone.exibicao}</a>
+      </div>
+      <Formulario />
+    </div>
+  </section>
+</Base>
+<style>
+  /* Cada serviço acende a sua faixa no símbolo. */
+  .servicos:has(li:nth-child(1):is(:hover, :focus-within)) :global(.faixa:not(:nth-child(1))),
+  .servicos:has(li:nth-child(2):is(:hover, :focus-within)) :global(.faixa:not(:nth-child(2))),
+  .servicos:has(li:nth-child(3):is(:hover, :focus-within)) :global(.faixa:not(:nth-child(3))),
+  .servicos:has(li:nth-child(4):is(:hover, :focus-within)) :global(.faixa:not(:nth-child(4))) { fill: var(--color-nevoa); }
+</style>

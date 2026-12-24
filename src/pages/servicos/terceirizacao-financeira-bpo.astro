@@ -1,0 +1,31 @@
+---
+import Servico from '../../components/Servico.astro';
+const ganhos = [
+  ['Foco', 'Quem dirige a empresa deixa de operar a rotina e volta a atenção para a estratégia.'],
+  ['Economia', 'A empresa reduz o custo interno de mão de obra e aproveita melhor os recursos que já tem.'],
+  ['Qualidade', 'A rotina financeira passa a seguir um processo, executado por quem trabalha com isso todos os dias.'],
+  ['Segurança', 'As informações financeiras são tratadas com mais cuidado e organização.'],
+];
+const perguntas = [
+  'O financeiro depende de uma única pessoa?',
+  'O gestor passa mais tempo pagando contas do que planejando?',
+  'As informações chegam tarde demais para orientar uma decisão?',
+  'Contratar e treinar uma equipe própria pesa no orçamento?',
+];
+---
+<Servico slug="terceirizacao-financeira-bpo" chamada={{ titulo: 'Avalie a terceirização do seu financeiro', texto: 'Explique como a rotina funciona hoje. A equipe conversa com você sobre o que pode ser terceirizado.' }}>
+  <section class="sobre-marinho bg-institucional text-white">
+    <div class="miolo bloco">
+      <h2 class="t2 max-w-[18ch]">O que a empresa ganha ao terceirizar</h2>
+      <dl class="mt-12 grid gap-x-20 gap-y-10 md:grid-cols-2 lg:mt-16 lg:gap-y-16">
+        {ganhos.map(([n, t]) => <div><dt class="text-[2rem] font-semibold leading-none tracking-tight md:text-[2.75rem]">{n}</dt><dd class="leitura mt-4 max-w-[42ch] !text-nevoa">{t}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+  <section class="bg-papel">
+    <div class="miolo bloco grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.5fr]">
+      <div><h2 class="t2 max-w-[13ch]">Quando vale a pena conversar</h2><p class="leitura mt-5 max-w-[36ch]">Se a resposta for sim para alguma destas perguntas, o BPO financeiro merece uma análise.</p></div>
+      <ul class="linhas">{perguntas.map((p) => <li class="t3 py-6 font-semibold md:py-7">{p}</li>)}</ul>
+    </div>
+  </section>
+</Servico>

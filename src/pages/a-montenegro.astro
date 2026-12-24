@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ChamadaContato from '../components/ChamadaContato.astro';
+import fachada from '../assets/itc-fachada-vertical.jpg';
+// Marcos públicos da legislação brasileira. Não são eventos da empresa.
+const marcos = [
+  ['1994', 'Plano Real', 'A nova moeda encerra o período de inflação alta. Comparar números de meses diferentes volta a fazer sentido.'],
+  ['2006', 'Simples Nacional', 'A Lei Complementar 123 reúne tributos de micro e pequenas empresas em um único regime.'],
+  ['2007', 'SPED', 'O Sistema Público de Escrituração Digital inicia a troca dos livros em papel por arquivos eletrônicos.'],
+  ['2014', 'eSocial', 'Um decreto institui o envio digital unificado das informações trabalhistas, previdenciárias e fiscais.'],
+  ['2023', 'Reforma tributária', 'A Emenda Constitucional 132 redesenha os tributos sobre o consumo, com transição ao longo dos anos seguintes.'],
+];
+const modo = [
+  ['Eficiência', 'Entregar com qualidade e no tempo certo. O trabalho contábil tem prazo, e cumpri-lo com cuidado é o mínimo que um cliente deve esperar.'],
+  ['Atendimento', 'Relacionamento personalizado e parcerias de confiança. Cada empresa tem um ritmo, um setor e dúvidas próprias.'],
+  ['Equipe', 'Profissionais qualificados e em treinamento constante, para propor soluções que funcionem na prática.'],
+];
+---
+<Base titulo="A Montenegro | Escritório de contabilidade em Natal desde 1990" descricao="Conheça a Montenegro Contabilidade: em atividade desde 1990 em Natal/RN, com mais de 500 clientes ativos e atuação em 15 estados e 10 países.">
+  <section class="miolo grid gap-x-16 pt-12 md:pt-20 lg:grid-cols-[1.35fr_1fr]">
+    <div class="pb-14 lg:pb-28">
+      <h1 class="t1 max-w-[13ch]">Mais de três décadas cuidando de empresas</h1>
+      <div class="leitura mt-8 lg:mt-12">
+        <p>A Montenegro está no mercado contábil desde 1990. O escritório fica em Natal, no bairro de Lagoa Nova.</p>
+        <p>Em mais de trinta anos, a empresa construiu uma carteira com mais de 500 clientes ativos, de segmentos variados, e estendeu sua atuação a 15 estados brasileiros e 10 países.</p>
+        <p>Hoje, a atuação vai além da escrituração e das obrigações legais: inclui a consultoria em gestão, a terceirização financeira e a área de educação. São formas diferentes de atender ao mesmo pedido: ter com quem contar quando o assunto é a saúde do negócio.</p>
+      </div>
+    </div>
+    <figure class="retrato">
+      <Image src={fachada} alt="Torre de vidro do International Trade Center refletindo o céu de Natal" widths={[480, 765]} sizes="(min-width: 68rem) 46vw, 100vw" loading="eager" class="size-full object-cover" />
+    </figure>
+  </section>
+
+  <section class="bg-papel">
+    <div class="miolo bloco">
+      <div class="grid gap-x-16 gap-y-6 lg:grid-cols-[1fr_1.15fr]">
+        <h2 class="t2 max-w-[15ch]">O que mudou na contabilidade desde 1990</h2>
+        <p class="leitura">Quem está na profissão há tanto tempo viu a própria profissão se transformar. Estes são marcos da economia e da legislação brasileira que mudaram a rotina das empresas e de quem cuida das suas contas.</p>
+      </div>
+      <ol class="marcos mt-12 lg:mt-20">
+        {marcos.map(([ano, nome, texto]) => (
+          <li>
+            <p class="text-3xl font-semibold tracking-tight text-institucional">{ano}</p>
+            <div><h3 class="t3">{nome}</h3><p class="mt-2 text-ardosia">{texto}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sobre-marinho bg-marinho text-white">
+    <div class="miolo bloco">
+      <h2 class="t2 max-w-[18ch]">O que orienta o nosso trabalho</h2>
+      <dl class="linhas mt-10 lg:mt-14">
+        {modo.map(([n, t]) => (
+          <div class="grid gap-x-16 gap-y-2 py-7 md:py-9 lg:grid-cols-[1fr_1.15fr]">
+            <dt class="text-[1.6rem] font-semibold leading-tight tracking-tight md:text-[2rem]">{n}</dt>
+            <dd class="leitura">{t}</dd>
+          </div>
+        ))}
+      </dl>
+      <a href="/equipe" class="elo mt-9 text-lg">Conheça o atendimento da equipe</a>
+    </div>
+  </section>
+
+  <ChamadaContato titulo="Apresente a sua empresa" texto="Queremos entender o que você faz, em que momento está e o que espera da sua contabilidade." />
+</Base>
+<style>
+  /* A foto recebe o corte de 60° da logo. */
+  .retrato { margin-inline: calc(-1 * clamp(1.25rem, 5vw, 4.5rem)); height: 26rem; }
+  .retrato { position: relative; }
+  .retrato :global(img) { position: absolute; inset: 0; object-position: 50% 20%; }
+  .marcos li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding-block: 1.6rem; border-top: 1px solid var(--color-nevoa); }
+  @media (min-width: 45rem) and (max-width: 67.99rem) { .retrato { height: 34rem; } }
+  @media (min-width: 68rem) {
+    .retrato { height: auto; margin: -5rem calc(-1 * max(4.5rem, (100vw - 94rem) / 2 + 4.5rem)) -1.5rem; clip-path: polygon(16rem 0, 100% 0, 100% 100%, 0 100%, 0 27.71rem); }
+    .marcos { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--color-institucional); }
+    .marcos li { position: relative; display: block; border: 0; padding: 2.25rem 1.75rem 0 0; }
+    .marcos li::before { content: ''; position: absolute; top: -7px; left: 0; width: 24px; height: 12px; background: var(--color-vivo); transform: skewX(-30deg); }
+    .marcos li > div { margin-top: 1rem; }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-montenegro.png';
+import Reservado from './Reservado.astro';
+import { site, redes, whatsappLink, mapas } from '../data/site';
+import { servicos } from '../data/servicos';
+const paginas = [['A Montenegro', '/a-montenegro'], ['Serviços', '/servicos'], ['Equipe', '/equipe'], ['Localização', '/localizacao'], ['Contato', '/contato']];
+---
+<footer class="sobre-marinho bg-marinho text-white">
+  <div class="miolo grid gap-x-12 gap-y-12 pb-16 lg:grid-cols-[minmax(20rem,1.25fr)_2fr]">
+    <div>
+      <div class="placa"><a href="/" aria-label="Montenegro Contabilidade, página inicial"><Image src={logo} alt="" width={271} height={148} class="w-44" /></a></div>
+      <p class="mt-8 max-w-[34ch] text-nevoa">Contabilidade, gestão, terceirização financeira e educação para empresas. Em Natal, desde {site.desde}.</p>
+    </div>
+    <div class="grid gap-10 md:grid-cols-3 lg:pt-16">
+      <nav aria-label="Páginas do rodapé">
+        <h2 class="titulo">O site</h2>
+        <ul>{paginas.map(([n, h]) => <li><a href={h}>{n}</a></li>)}{site.blog ? <li><a href={site.blog}>Blog</a></li> : <Reservado nome="LINK DO BLOG" />}</ul>
+      </nav>
+      <nav aria-label="Serviços no rodapé">
+        <h2 class="titulo">Serviços</h2>
+        <ul>{servicos.map((s) => <li><a href={`/servicos/${s.slug}`}>{s.nome}</a></li>)}</ul>
+      </nav>
+      <div>
+        <h2 class="titulo">Contato</h2>
+        <ul>
+          <li><a href={site.telefone.link}>{site.telefone.exibicao}</a></li>
+          {whatsappLink ? <li><a href={whatsappLink}>WhatsApp</a></li> : <Reservado nome="WHATSAPP" />}
+          {site.email ? <li><a href={`mailto:${site.email}`}>{site.email}</a></li> : <Reservado nome="E-MAIL" />}
+          {redes.map((r) => r.url ? <li><a href={r.url}>{r.nome}</a></li> : <Reservado nome={r.nome.toUpperCase()} />)}
+        </ul>
+        <address class="mt-3 not-italic text-nevoa">
+          {site.endereco.rua}<br />ITC, {site.endereco.sala}<br />{site.endereco.bairro}, {site.endereco.cidade}/{site.endereco.uf}<br />CEP {site.endereco.cep}
+        </address>
+        <a href={mapas.google} class="mt-1 !text-celeste">Abrir no Google Maps</a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/20">
+    <div class="miolo flex flex-col gap-2 py-6 text-[0.95rem] text-nevoa md:flex-row md:justify-between">
+      <p>© {new Date().getFullYear()} {site.nome}. Todos os direitos reservados.</p>
+      <a href="/politica-de-privacidade" class="hover:text-white hover:underline">Política de privacidade</a>
+    </div>
+  </div>
+</footer>
+<style>
+  /* Placa branca para preservar as cores originais da logo sobre o marinho. */
+  .placa { position: relative; display: inline-block; padding: 2.75rem 6.5rem 2.25rem 0; isolation: isolate; clip-path: polygon(-100vw 0, 100% 0, calc(100% - 6.35rem) 100%, -100vw 100%); }
+  .placa::before { content: ''; position: absolute; z-index: -1; inset: 0 0 0 -100vw; background: #fff; }
+  .titulo { font-size: 1.125rem; letter-spacing: 0; margin-bottom: 0.6rem; }
+  li a, .titulo ~ a { display: inline-block; padding-block: 0.4rem; color: var(--color-nevoa); }
+  li a:hover, .titulo ~ a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--color-vivo); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+</style>

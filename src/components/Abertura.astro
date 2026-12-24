@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import torre from '../assets/itc-torre.jpg';
+---
+<section class="abertura">
+  <div class="miolo conteudo">
+    <h1 class="titulo">Da abertura da sua empresa até a gestão contábil, conte com a Montenegro.</h1>
+    <div class="apoio">
+      <p class="leitura max-w-[27ch]">Escritório de contabilidade em Natal, no mercado desde 1990.</p>
+      <a href="/contato" class="elo mt-7 text-lg">Fale com a equipe</a>
+    </div>
+  </div>
+  <div class="emblema">
+    <div class="foto">
+      <div class="absolute inset-0" data-profundidade>
+        <Image src={torre} alt="Fachada de vidro do International Trade Center, em Natal, vista da calçada" loading="eager" fetchpriority="high" widths={[480, 760, 1100]} sizes="(min-width: 75rem) 1100px, 100vw" quality={78} class="imagem" />
+      </div>
+    </div>
+    <svg viewBox="0 0 760 700" class="absolute inset-0 size-full" aria-hidden="true">
+      <path class="b" d="M650 0L760 190.5V613L528 211.3Z" fill="#003383" />
+      <path class="c" d="M760 613V700H710Z" fill="#0084c4" />
+    </svg>
+  </div>
+</section>
+<style>
+  .abertura { position: relative; overflow: hidden; background: #fff; }
+  .conteudo { position: relative; z-index: 1; padding-top: clamp(2rem, 6vw, 4rem); }
+  .titulo { font-size: clamp(2.3rem, 1.1rem + 5vw, 4rem); line-height: 1.05; letter-spacing: -0.028em; max-width: 15ch; }
+  .apoio { margin-top: 1.75rem; }
+  .emblema { position: relative; aspect-ratio: 760 / 700; width: 100%; margin-top: 1rem; }
+  .foto { position: absolute; inset: 0; overflow: hidden; clip-path: polygon(53.42% 0, 85.53% 0, 32.37% 100%, 0.26% 100%); }
+  .imagem { position: absolute; left: -15.8%; top: -8.6%; height: 115.6%; width: auto; max-width: none; }
+
+  /* Tablet: título em toda a largura; texto de apoio ao lado das faixas. */
+  @media (min-width: 45rem) and (max-width: 74.99rem) {
+    .titulo { max-width: 18ch; }
+    .emblema { width: 66%; margin: -9.5rem 0 0 auto; }
+  }
+  /* Notebook e desktop: as faixas ocupam a altura toda, encostadas à direita. */
+  @media (min-width: 75rem) {
+    .abertura { height: clamp(33rem, calc(100svh - var(--cabecalho)), 58rem); display: flex; }
+    .conteudo { padding-block: clamp(2.5rem, 9vh, 7rem); }
+    .titulo { font-size: clamp(3.2rem, min(4.4vw, 7.6vh), 5.25rem); max-width: 12.5em; width: 10.8em; }
+    .apoio { margin-top: clamp(1.75rem, 5vh, 3.25rem); }
+    .emblema { position: absolute; right: 0; top: 0; height: 100%; width: auto; margin: 0; }
+  }
+
+  /* Uma única sequência: as faixas sobem e descem pelo próprio ângulo, desenhando o M. */
+  @media (prefers-reduced-motion: no-preference) {
+    .foto { animation: sobe 1.15s 0.1s var(--ease-faixa) both; }
+    .b { animation: desce 0.8s 0.75s var(--ease-faixa) both; }
+    .c { animation: surge 0.4s 1.25s ease-out both; }
+  }
+  @keyframes sobe { from { clip-path: polygon(0.26% 100%, 32.37% 100%, 32.37% 100%, 0.26% 100%); } to { clip-path: polygon(53.42% 0, 85.53% 0, 32.37% 100%, 0.26% 100%); } }
+  @keyframes desce { from { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); } to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+  @keyframes surge { from { opacity: 0; } }
+</style>

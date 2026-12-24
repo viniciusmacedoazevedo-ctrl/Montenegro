@@ -1,0 +1,43 @@
+---
+import Servico from '../../components/Servico.astro';
+const frentes = [
+  ['Escrituração contábil', 'O registro organizado de tudo o que altera o patrimônio da empresa: compras, vendas, pagamentos, empréstimos, investimentos. É a base de todos os relatórios.'],
+  ['Escrituração fiscal', 'O acompanhamento das notas e dos tributos sobre a operação, com a emissão das guias de impostos.'],
+  ['Escrituração trabalhista', 'A folha de pagamento e os registros ligados aos vínculos de trabalho.'],
+  ['Obrigações acessórias', 'As declarações que a empresa entrega aos órgãos públicos além de pagar os tributos. Atrasos e inconsistências podem gerar multa.'],
+];
+const relatorios = [
+  ['Balanço patrimonial', 'O que a empresa tem, o que deve e o que pertence aos sócios em uma data.', 'A empresa está sólida?'],
+  ['Balancete', 'Os saldos de cada conta em um período, usados para conferência e acompanhamento.', 'Os registros estão coerentes?'],
+  ['DRE', 'Receitas, custos e despesas de um período, até chegar ao lucro ou prejuízo.', 'A operação dá resultado?'],
+];
+---
+<Servico slug="contabilidade-completa" chamada={{ titulo: 'Leve a contabilidade da sua empresa para a Montenegro', texto: 'Conte se a empresa está sendo aberta agora ou se já tem contabilidade. A conversa parte daí.' }}>
+  <section class="bg-papel">
+    <div class="miolo bloco">
+      <h2 class="t2 max-w-[16ch]">O que faz parte do serviço</h2>
+      <dl class="linhas mt-10">
+        {frentes.map(([n, t]) => (
+          <div class="grid gap-x-16 gap-y-2 py-6 md:py-8 lg:grid-cols-[1fr_2fr]"><dt class="t3 font-semibold">{n}</dt><dd class="leitura">{t}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <section class="sobre-marinho bg-marinho text-white">
+    <div class="miolo bloco">
+      <div class="grid gap-x-16 gap-y-5 lg:grid-cols-[1fr_1.15fr]">
+        <h2 class="t2 max-w-[16ch]">Três relatórios e a pergunta que cada um responde</h2>
+        <p class="leitura">As demonstrações contábeis costumam ser vistas como documentos para o banco ou para o governo. Lidas com regularidade, elas ajudam a decidir.</p>
+      </div>
+      <div class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8 lg:mt-16 lg:gap-14">
+        {relatorios.map(([n, t, p]) => (
+          <div class="flex flex-col border-t-2 border-vivo pt-6">
+            <h3 class="text-lg font-semibold tracking-normal text-celeste">{n}</h3>
+            <p class="order-first mb-4 text-[1.6rem] font-semibold leading-tight tracking-tight lg:text-[2rem]">{p}</p>
+            <p class="mt-2 text-nevoa">{t}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Servico>
