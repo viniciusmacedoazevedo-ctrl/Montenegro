@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo-montenegro.png';
+import logo from '../assets/logo-montenegro-clara.png';
 import Reservado from './Reservado.astro';
 import { site, redes, whatsappLink, mapas } from '../data/site';
 import { servicos } from '../data/servicos';
@@ -9,7 +9,7 @@ const paginas = [['A Montenegro', '/a-montenegro'], ['Serviços', '/servicos'], 
 <footer class="border-t border-linha">
   <div class="miolo grid gap-x-12 gap-y-12 py-16 lg:grid-cols-[1.25fr_2fr] lg:py-20">
     <div>
-      <a href="/" class="inline-block rounded-2xl bg-white px-5 py-4" aria-label="Montenegro Contabilidade, página inicial"><Image src={logo} alt="" width={271} height={148} class="w-36" /></a>
+      <a href="/" class="inline-block" aria-label="Montenegro Contabilidade, página inicial"><Image src={logo} alt="" width={271} height={148} class="w-44" /></a>
       <p class="mt-7 max-w-[34ch]">Contabilidade, gestão, terceirização financeira e educação para empresas. Em Natal, desde {site.desde}.</p>
     </div>
     <div class="grid gap-10 md:grid-cols-3">

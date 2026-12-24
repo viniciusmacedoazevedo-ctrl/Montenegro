@@ -30,7 +30,7 @@ Em `src/data/site.ts`, os campos com `null` aguardam confirmação: `whatsapp`, 
 `facebook`, `email` e `blog`. No site publicado eles não aparecem; em `npm run dev`
 surgem como espaços reservados. Preencha o valor e o item passa a aparecer nos lugares previstos.
 
-A logo atual é um PNG de 402 px. Ao receber o vetor, substitua `src/assets/logo-montenegro.png`
+A logo atual é um PNG de 402 px. Ao receber o vetor, substitua `src/assets/logo-montenegro-clara.png`
 (e as importações em `Cabecalho.astro` e `Rodape.astro`, se o formato mudar).
 
 ## Formulário
@@ -64,5 +64,5 @@ O trajeto do Midway Mall até o prédio e o lote do ITC (way 485181651) estão n
   adaptadas. O uso é livre com crédito, que está no rodapé e deve ser mantido.
   Origem: https://commons.wikimedia.org/wiki/File:Natal,_capital_do_Rio_Grande_do_Norte,_Brasil.jpg
 
-A logo tem letras escuras e por isso fica sobre uma placa branca. Com uma versão oficial para fundo
-escuro, a placa pode ser retirada em `Cabecalho.astro` e `Rodape.astro`.
+O site usa `logo-montenegro-clara.png`: o símbolo original com as letras em tom claro, para o fundo
+escuro. `logo-montenegro.png` é o arquivo original. Se houver uma versão negativa oficial, substitua a clara.

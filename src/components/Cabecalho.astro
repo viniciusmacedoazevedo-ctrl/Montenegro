@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo-montenegro.png';
+import logo from '../assets/logo-montenegro-clara.png';
 import { site, whatsappLink } from '../data/site';
 import { servicos } from '../data/servicos';
 const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -16,7 +16,7 @@ const estado = (href: string) => (atual === href ? 'page' : ativo(href) ? 'true'
 ---
 <header class="cabecalho" data-cabecalho>
   <div class="miolo flex h-full items-center justify-between gap-6">
-    <a href="/" class="placa" aria-label="Montenegro Contabilidade, página inicial">
+    <a href="/" class="logo" aria-label="Montenegro Contabilidade, página inicial">
       <Image src={logo} alt="" width={271} height={148} loading="eager" class="h-full w-auto" />
     </a>
 
@@ -86,9 +86,7 @@ const estado = (href: string) => (atual === href ? 'page' : ativo(href) ? 'true'
 <style>
   .cabecalho { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--cabecalho); transition: height 0.35s var(--ease-faixa), background-color 0.35s; }
   .cabecalho.rolou { height: 4.75rem; background: rgb(4 16 31 / 0.94); box-shadow: 0 1px 0 var(--color-linha); }
-  /* A logo fica intacta, nas cores originais, sobre uma aba branca presa ao topo. */
-  .placa { align-self: flex-start; flex: none; height: calc(100% + 0.25rem); padding: 0.8rem 1.15rem 0.7rem; background: #fff; border-radius: 0 0 1rem 1rem; }
-  .cabecalho.rolou .placa { padding-block: 0.55rem; height: 100%; }
+  .logo { flex: none; height: 78%; transition: height 0.35s var(--ease-faixa); }
 
   .item { position: relative; display: block; padding-block: 0.6rem; transition: color 0.2s; }
   .item:hover, .item[aria-current] { color: var(--color-ciano); }
